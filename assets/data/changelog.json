@@ -1,0 +1,289 @@
+{
+  "current": "0.8.4.2",
+  "updated": "2026-12-04",
+  "groups": [
+    {
+      "series": "0.8.4",
+      "title": "Music, Stream & Wiki Update",
+      "entries": [
+        {
+          "version": "0.8.4.2",
+          "title": "ГДТБ и пресейв After Silence",
+          "kind": "stable",
+          "date": "2026-12-04",
+          "summary": "ГДТБ перенесён в «Новые релизы» сразу после предстоящих. На страницу After Silence добавлена кнопка пресейва."
+        },
+        {
+          "version": "0.8.4.1",
+          "title": "Открытые треклисты",
+          "kind": "stable",
+          "date": "2026-12-02",
+          "summary": "Настоящие названия композиций Before Silence и After Silence открыты до выхода альбомов. Даты релизов и статусы анонсов сохранены."
+        },
+        {
+          "version": "0.8.4",
+          "title": "Music, Stream & Wiki Update",
+          "kind": "stable",
+          "date": "2026-12-02",
+          "summary": "Музыкальный каталог с Pulse и декабрьскими релизами, маски треклистов до обновлений в даты выхода; Telegram-релизы, пакет Вампиров и 197 активных статей Wiki. Прозрачные OBS-виджеты с общим каталогом и QR музыкального раздела. Компактные настройки с заголовком, раскрываемая история версий, исправления страниц друзей и мобильной вёрстки."
+        },
+        {
+          "version": "0.8.4-dev.1",
+          "title": "Music, Stream & Wiki Update",
+          "kind": "dev",
+          "date": "2026-12-01",
+          "summary": "Pulse перенесён в каталог как макси-сингл; добавлены три декабрьских релиза, автоматические статусы, скрытие треклистов и Telegram-релизы. Подготовлены прозрачные OBS-виджеты с общим каталогом, обновлены страницы друзей и компактные окна настроек и Changelog. Интегрирован пакет Wiki: 4 новые и 14 обновлённых статей, всего 197 активных."
+        }
+      ]
+    },
+    {
+      "series": "0.8.3",
+      "title": "Death, Dragons & Pulse",
+      "entries": [
+        {
+          "version": "0.8.3-rc.1",
+          "title": "Death, Dragons & Pulse",
+          "kind": "rc",
+          "date": "2026-11-14",
+          "summary": "Кандидат на релиз: 193 статьи Wiki, пресейв Pulse на 20 ноября 2026 года и компактное анимированное меню с закрытием по клику вне панели. Pliestt Collection не изменён."
+        }
+      ]
+    },
+    {
+      "series": "0.8.2",
+      "title": "Optimization, Size & Security Pass",
+      "entries": [
+        {
+          "version": "0.8.2.1",
+          "title": "Friends Typography & Mobile Hotfix",
+          "kind": "stable",
+          "date": "2026-10-03",
+          "summary": "Быстрый патч страниц друзей: восстановлены исходные шрифты Fool32, curse_n_dreams и vargreka, а мобильные версии curse_n_dreams, vargreka и SHacker704 получили точечную адаптацию."
+        },
+        {
+          "version": "0.8.2",
+          "title": "Optimization, Size & Security Pass",
+          "kind": "stable",
+          "date": "2026-10-03",
+          "summary": "Крупное техническое и контентное обновление: Небо Рид, релиз Kairan, новая архитектура Links/Friends, ускорение Wiki и Maps, уменьшение production deploy и усиленный security baseline."
+        }
+      ]
+    },
+    {
+      "series": "0.8.1",
+      "title": "Wiki & Maps Polish",
+      "entries": [
+        {
+          "version": "0.8.1",
+          "title": "Wiki & Maps Polish",
+          "kind": "stable",
+          "date": "2026-09-18",
+          "summary": "Мобильное управление Rid Maps переработано, встроенные карты больше не мешают прокрутке и показывают границы объектов; Wiki получила ревизию внутренних ссылок и терминов, в New Rid Engels нормализованы тире, а Kairan получил дату 2 октября, отдельную release-page, пресейв и связь с Wiki."
+        }
+      ]
+    },
+    {
+      "series": "0.8.0",
+      "title": "Rid Wiki + Maps + Engels",
+      "entries": [
+        {
+          "version": "0.8.0",
+          "title": "Rid Wiki + Maps + Engels",
+          "kind": "stable",
+          "date": "2026-09-14",
+          "summary": "Крупное обновление Rid: объектная Wiki, первая публичная версия Rid Maps и отдельный читательский раздел New Rid Engels с первыми тремя главами Том 1 - Начало."
+        }
+      ]
+    },
+    {
+      "series": "0.7.2",
+      "title": "Rid Wiki: Object UI & Discovery",
+      "entries": [
+        {
+          "version": "0.7.2-dev.6",
+          "title": "Rid Wiki: Object UI & Discovery",
+          "kind": "dev",
+          "date": "2026-09-14",
+          "summary": "Wiki показывает настоящие хабы перед полным списком статей, визуально кодирует тип и контекст объектов, строит более полезные цепочки чтения и ранжирует точные поисковые совпадения выше упоминаний."
+        }
+      ]
+    },
+    {
+      "series": "0.7.1",
+      "title": "Redline Release Patch",
+      "entries": [
+        {
+          "version": "0.7.1",
+          "title": "Redline Release Patch",
+          "kind": "stable",
+          "date": "2026-09-06",
+          "summary": "Redline добавлен в официальную дискографию Pliestt: новая обложка, отдельная страница релиза и обновлённый блок нового релиза на странице Music."
+        }
+      ]
+    },
+    {
+      "series": "0.7.0",
+      "title": "Identity Pass",
+      "entries": [
+        {
+          "version": "0.7.0",
+          "title": "Identity Pass",
+          "kind": "stable",
+          "date": "2026-09-03",
+          "summary": "Полный Identity Pass: новый визуальный язык основных страниц, Wiki, релизов и служебных интерфейсов, мобильная полировка и адаптация интерактивных механик."
+        }
+      ]
+    },
+    {
+      "series": "0.6.7",
+      "title": "Release Pages",
+      "entries": [
+        {
+          "version": "0.6.7",
+          "title": "Release Pages",
+          "kind": "stable",
+          "date": "2026-08-27",
+          "summary": "Официальная дискография получила отдельные страницы семи релизов, Kiro, треклист Rebuilt Legacy, авторские описания и связь Pliestt Collection с Яндекс Музыкой."
+        }
+      ]
+    },
+    {
+      "series": "0.6.6",
+      "title": "Rid Wiki Content Pack III + Cut",
+      "entries": [
+        {
+          "version": "0.6.6",
+          "title": "Rid Wiki Content Pack III + Cut",
+          "kind": "stable",
+          "date": "2026-08-27",
+          "summary": "Третий Wiki-пак расширяет географию Рид, словарь синхронизирован с первыми тремя паками, а Cut добавлен как актуальный релиз и в Pliestt Collection."
+        }
+      ]
+    },
+    {
+      "series": "0.6.5",
+      "title": "Identity Refresh",
+      "entries": [
+        {
+          "version": "0.6.5",
+          "title": "Identity Refresh",
+          "kind": "stable",
+          "date": "2026-08-15",
+          "summary": "Уточнена идентичность Pliestt: варианты Pliestt, Pliest, Плиест и Плиестт связаны с одной сущностью; яснее разделены Media, Music и Rid, а Telegram и Rid RP получили точные роли и статусы."
+        }
+      ]
+    },
+    {
+      "series": "0.6.4",
+      "title": "Music Release Patch",
+      "entries": [
+        {
+          "version": "0.6.4",
+          "title": "Music Meza Release Patch",
+          "kind": "stable",
+          "date": "2026-08-15",
+          "summary": "Meza переведена в статус вышедшего релиза, добавлена в Pliestt Collection и получила более чёткую оптимизированную обложку."
+        }
+      ]
+    },
+    {
+      "series": "0.6.3",
+      "title": "Rid Wiki Content Pack II",
+      "entries": [
+        {
+          "version": "0.6.3",
+          "title": "Rid Wiki Content Pack II: Magic",
+          "kind": "stable",
+          "date": "2026-08-14",
+          "summary": "Второй Wiki-пак: исправления первого пака и полноценный магический раздел."
+        }
+      ]
+    },
+    {
+      "series": "0.6.2",
+      "title": "Rid Wiki Content Pack I",
+      "entries": [
+        {
+          "version": "0.6.2",
+          "title": "Rid Wiki Content Pack I",
+          "kind": "stable",
+          "date": "2026-08-07",
+          "summary": "Первый Wiki-пак: переработаны вводные статьи о мире, каноне, географии и видах."
+        }
+      ]
+    },
+    {
+      "series": "0.6.1",
+      "title": "Mobile Polish",
+      "entries": [
+        {
+          "version": "0.6.1",
+          "title": "Mobile Polish",
+          "kind": "stable",
+          "date": "2026-08-07",
+          "summary": "Патч после 0.6.0: Meza, email и мобильная полировка."
+        }
+      ]
+    },
+    {
+      "series": "0.6.x",
+      "title": "Convenience & Settings",
+      "entries": [
+        {
+          "version": "0.6.0",
+          "title": "Convenience & Settings",
+          "kind": "stable",
+          "summary": "Настройки, удобство, changelog и оптимизация статического сайта."
+        }
+      ]
+    },
+    {
+      "series": "0.5.x",
+      "title": "Rid Wiki Foundation",
+      "entries": [
+        {
+          "version": "0.5.0",
+          "title": "Rid Wiki Foundation",
+          "kind": "stable",
+          "summary": "Запуск Wiki Рид: 10 разделов, поиск, глоссарий и статический HTML."
+        }
+      ]
+    },
+    {
+      "series": "0.4.x",
+      "title": "Identity & Discoverability",
+      "entries": [
+        {
+          "version": "0.4.0",
+          "title": "Identity & Discoverability",
+          "kind": "stable",
+          "summary": "Сайт закреплён как центр бренда: structured data, OG и единые профили."
+        }
+      ]
+    },
+    {
+      "series": "0.3.x",
+      "title": "Site Foundation",
+      "entries": [
+        {
+          "version": "0.3.0",
+          "title": "Site Foundation",
+          "kind": "stable",
+          "summary": "Сайт получил рабочую структуру: главная, Media, Music, Rid и Links."
+        }
+      ]
+    },
+    {
+      "series": "0.2.x",
+      "title": "Public Baseline",
+      "entries": [
+        {
+          "version": "0.2.1",
+          "title": "Public Baseline",
+          "kind": "stable",
+          "summary": "Стабильная публичная основа сайта."
+        }
+      ]
+    }
+  ]
+}

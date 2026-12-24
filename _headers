@@ -1,0 +1,123 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; child-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), clipboard-read=(), clipboard-write=(self), display-capture=(), encrypted-media=(), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), web-share=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Origin-Agent-Cluster: ?1
+  X-DNS-Prefetch-Control: off
+  X-Download-Options: noopen
+  X-Permitted-Cross-Domain-Policies: none
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  Pragma: no-cache
+  Expires: 0
+
+/assets/js/*
+  Cross-Origin-Resource-Policy: same-origin
+  ! Cache-Control
+  ! Pragma
+  ! Expires
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/*
+  Cross-Origin-Resource-Policy: same-origin
+  ! Cache-Control
+  ! Pragma
+  ! Expires
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/data/*
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+/assets/data/rid-map/*
+  ! Cache-Control
+  ! Pragma
+  ! Expires
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/maps/rid/*
+  Cross-Origin-Resource-Policy: same-origin
+  ! Cache-Control
+  ! Pragma
+  ! Expires
+  Cache-Control: public, max-age=31536000, immutable
+
+/rid/wiki/search-index.json
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+/rid/wiki/generated-articles.json
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+
+/404.html
+  X-Robots-Tag: noindex, follow
+
+
+/rid/rp/
+  X-Robots-Tag: noindex, follow
+
+/rid/rp/*
+  X-Robots-Tag: noindex, follow
+
+/assets/img/og/home.8725030510.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/og/links.56eb51934a.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/og/media.52332d74e8.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/og/music.268c8dd510.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/og/rid.3ca9009e83.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/pliestt-off.10a659745f.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/og/wiki.db6bad6d0d.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+
+# Friend pages with author-selected Google Fonts
+/links/friends/curse-n-dreams/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; img-src 'self'; font-src https://fonts.gstatic.com; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+
+/links/friends/fool32/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; img-src 'self'; font-src https://fonts.gstatic.com; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+
+/links/friends/vargreka/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; img-src 'self'; font-src https://fonts.gstatic.com; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+
+
+/promo/*
+  X-Robots-Tag: noindex, nofollow
+
+/promo/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-ancestors 'none'
+
+/promo/screen/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-ancestors 'self'
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+
+/promo/stream/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; frame-ancestors 'self'
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+

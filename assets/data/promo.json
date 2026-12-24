@@ -1,0 +1,76 @@
+[
+  {
+    "id": "site",
+    "title": "Официальный сайт",
+    "description": "музыка, Rid и проекты Pliestt",
+    "url": "https://pliestt.su/",
+    "qr": "/assets/img/promo/site.png",
+    "active": true,
+    "order": 0,
+    "widgets": [
+      "screen"
+    ]
+  },
+  {
+    "id": "telegram",
+    "title": "PliesttOff",
+    "description": "основной Telegram-канал Pliestt",
+    "url": "https://t.me/PliesttOff",
+    "qr": "/assets/img/promo/telegram.png",
+    "active": true,
+    "order": 1,
+    "widgets": [
+      "screen",
+      "stream"
+    ]
+  },
+  {
+    "id": "rid",
+    "title": "PliesttRid",
+    "description": "лор, материалы и обновления мира Rid",
+    "url": "https://t.me/PliesttRid",
+    "qr": "/assets/img/promo/rid.png",
+    "active": true,
+    "order": 2,
+    "widgets": [
+      "screen"
+    ]
+  },
+  {
+    "id": "music",
+    "title": "Музыка Pliestt",
+    "description": "официальные релизы и Telegram-релизы",
+    "url": "https://pliestt.su/music/",
+    "qr": "/assets/img/promo/music.png",
+    "active": true,
+    "order": 3,
+    "widgets": [
+      "screen",
+      "stream"
+    ]
+  },
+  {
+    "id": "discord",
+    "title": "Discord",
+    "description": "сервер сообщества Pliestt",
+    "url": "https://discord.gg/QGXHzA7kcg",
+    "qr": "/assets/img/promo/discord.png",
+    "active": true,
+    "order": 4,
+    "widgets": [
+      "screen"
+    ]
+  },
+  {
+    "id": "support",
+    "title": "DonationAlerts",
+    "description": "поддержать Pliestt",
+    "url": "https://www.donationalerts.com/r/pliestt",
+    "qr": "/assets/img/promo/support.png",
+    "active": true,
+    "order": 5,
+    "widgets": [
+      "screen"
+    ]
+  }
+]

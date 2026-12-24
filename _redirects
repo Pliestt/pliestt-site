@@ -1,0 +1,78 @@
+# Только настоящие алиасы и устаревшие адреса.
+# Cloudflare Pages самостоятельно обслуживает directory/index.html как /directory/.
+/home / 301
+
+/live /media/ 301
+/streams /media/ 301
+
+/socials /links/ 301
+/platforms /links/ 301
+/contact /links/#main-links 301
+
+/wiki /rid/wiki/ 301
+/rid-wiki /rid/wiki/ 301
+/rp /rid/rp/ 301
+/rid-rp /rid/rp/ 301
+
+/rid/wiki/projects/rid-and-new-rid /rid/wiki/projects/new-rid/ 301
+/rid/wiki/projects/rid-and-new-rid/ /rid/wiki/projects/new-rid/ 301
+/rid/wiki/projects/rid-and-new-rid/index.html /rid/wiki/projects/new-rid/ 301
+
+/tools/* /404.html 404
+/wiki-content/* /404.html 404
+
+# Внутренние исходники и документация не публикуются как страницы.
+/README.md /404.html 404
+/CHANGELOG.md /404.html 404
+/DEPLOY.md /404.html 404
+/VERSION /404.html 404
+/BUILD_MANIFEST.sha256 /404.html 404
+/.gitignore /404.html 404
+/.git/* /404.html 404
+/.github/* /404.html 404
+/.vscode/* /404.html 404
+/__pycache__/* /404.html 404
+/package.json /404.html 404
+/package-lock.json /404.html 404
+/pyproject.toml /404.html 404
+/requirements.txt /404.html 404
+/security.txt /.well-known/security.txt 301
+
+# Совместимость со страницами, закэшированными до перехода на стабильные asset URL.
+/assets/css/site.cb714c58e8.css /assets/css/site.css 301
+/assets/css/site.c76c700eac.css /assets/css/site.css 301
+/assets/css/site.5d79bc5c5e.css /assets/css/site.css 301
+/assets/js/site.1fc1c5a1ea.js /assets/js/site.js 301
+/assets/js/site.d78502e70e.js /assets/js/site.js 301
+
+# v0.7.2-dev.3 — object Wiki retired redirects.
+/rid/wiki/cultures/kairan-alchemy-and-magical-industry /rid/wiki/cultures/kairan/#alchemy 301
+/rid/wiki/cultures/kairan-alchemy-and-magical-industry/ /rid/wiki/cultures/kairan/#alchemy 301
+/rid/wiki/cultures/kairan-alchemy-and-magical-industry/index.html /rid/wiki/cultures/kairan/#alchemy 301
+/rid/wiki/cultures/kairan-angels /rid/wiki/cultures/kairan/#angels 301
+/rid/wiki/cultures/kairan-angels/ /rid/wiki/cultures/kairan/#angels 301
+/rid/wiki/cultures/kairan-angels/index.html /rid/wiki/cultures/kairan/#angels 301
+/rid/wiki/cultures/kairan-church-of-life /rid/wiki/cultures/church-of-life/ 301
+/rid/wiki/cultures/kairan-church-of-life/ /rid/wiki/cultures/church-of-life/ 301
+/rid/wiki/cultures/kairan-church-of-life/index.html /rid/wiki/cultures/church-of-life/ 301
+/rid/wiki/cultures/kairan-economy-resources-alchemy /rid/wiki/cultures/kairan/#economy 301
+/rid/wiki/cultures/kairan-economy-resources-alchemy/ /rid/wiki/cultures/kairan/#economy 301
+/rid/wiki/cultures/kairan-economy-resources-alchemy/index.html /rid/wiki/cultures/kairan/#economy 301
+/rid/wiki/cultures/kairan-gods /rid/wiki/cultures/kairan/#gods 301
+/rid/wiki/cultures/kairan-gods/ /rid/wiki/cultures/kairan/#gods 301
+/rid/wiki/cultures/kairan-gods/index.html /rid/wiki/cultures/kairan/#gods 301
+/rid/wiki/cultures/kairan-influential-people /rid/wiki/cultures/kairan/#people 301
+/rid/wiki/cultures/kairan-influential-people/ /rid/wiki/cultures/kairan/#people 301
+/rid/wiki/cultures/kairan-influential-people/index.html /rid/wiki/cultures/kairan/#people 301
+/rid/wiki/cultures/kairan-international-context /rid/wiki/cultures/kairan/#international-context 301
+/rid/wiki/cultures/kairan-international-context/ /rid/wiki/cultures/kairan/#international-context 301
+/rid/wiki/cultures/kairan-international-context/index.html /rid/wiki/cultures/kairan/#international-context 301
+/rid/wiki/cultures/kairan-population-and-society /rid/wiki/cultures/kairan/#population 301
+/rid/wiki/cultures/kairan-population-and-society/ /rid/wiki/cultures/kairan/#population 301
+/rid/wiki/cultures/kairan-population-and-society/index.html /rid/wiki/cultures/kairan/#population 301
+/rid/wiki/cultures/kairan-resources-and-economy /rid/wiki/cultures/kairan/#economy 301
+/rid/wiki/cultures/kairan-resources-and-economy/ /rid/wiki/cultures/kairan/#economy 301
+/rid/wiki/cultures/kairan-resources-and-economy/index.html /rid/wiki/cultures/kairan/#economy 301
+/rid/wiki/cultures/kairan-technology-and-infrastructure /rid/wiki/cultures/kairan/#technology 301
+/rid/wiki/cultures/kairan-technology-and-infrastructure/ /rid/wiki/cultures/kairan/#technology 301
+/rid/wiki/cultures/kairan-technology-and-infrastructure/index.html /rid/wiki/cultures/kairan/#technology 301

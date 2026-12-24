@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#070b14" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<title>SHacker704 - Друзья Pliestt</title>
+<meta content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'" http-equiv="Content-Security-Policy"/><meta content="index, follow" name="robots"/><meta content="Pliestt" name="author"/><meta content="Персональная страница SHacker704 в разделе «Друзья» на официальном сайте Pliestt." name="description"/><meta content="website" property="og:type"/><meta content="ru_RU" property="og:locale"/><meta content="Pliestt" property="og:site_name"/><meta content="SHacker704 - Друзья Pliestt" property="og:title"/><meta content="Персональная страница SHacker704 в разделе «Друзья» на официальном сайте Pliestt." property="og:description"/><meta content="https://pliestt.su/links/friends/shacker704/" property="og:url"/><link href="https://pliestt.su/links/friends/shacker704/" rel="canonical"/><link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/assets/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/assets/css/friends/shacker704.css?v=0.8.4.2" rel="stylesheet"/></head>
+<body>
+<div aria-hidden="true" class="code-bg">
+<pre class="cs">using OpenCvSharp;
+using Microsoft.ML.OnnxRuntime;
+using Microsoft.ML.OnnxRuntime.Tensors;
+
+var session = new InferenceSession("yolov8n.onnx");
+using var frame = Cv2.ImRead("frame_0421.jpg");
+var blob = Cv2.BlobFromImage(frame, 1.0 / 255.0,
+    new Size(640, 640), swapRB: true, crop: false);
+
+var tensor = new DenseTensor&lt;float&gt;(new[] { 1, 3, 640, 640 });
+for (int c = 0; c &lt; 3; c++)
+    for (int y = 0; y &lt; 640; y++)
+        for (int x = 0; x &lt; 640; x++)
+            tensor[0, c, y, x] = blob.At&lt;float&gt;(0, c, y, x);
+
+using var results = session.Run(inputs);
+foreach (var b in PostProcess(results)) {
+    Cv2.Rectangle(frame, b.Rect, Scalar.Red, 2);
+}</pre>
+<pre class="py">import torch
+import torch.nn as nn
+import torchvision.transforms as T
+from torch.cuda.amp import autocast
+
+class VisionNet(nn.Module):
+    def __init__(self, num_classes=1000):
+        super().__init__()
+        self.backbone = nn.Sequential(
+            nn.Conv2d(3, 64, 3, padding=1),
+            nn.BatchNorm2d(64),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(2),
+            nn.Conv2d(64, 128, 3, padding=1),
+            nn.BatchNorm2d(128),
+            nn.ReLU(inplace=True),
+        )
+
+    def forward(self, x):
+        return self.backbone(x).flatten(1)</pre>
+<pre class="cs2">// Real-time pipeline
+// FPS: 60+ on RTX 4090
+public class RealtimeDetector : IDisposable
+{
+    private readonly InferenceSession _session;
+    private readonly VideoCapture _cap;
+
+    public void Run(Action&lt;Frame&gt; onFrame)
+    {
+        var frame = new Mat();
+        while (_cap.Read(frame) &amp;&amp; !frame.Empty())
+        {
+            var result = Infer(frame);
+            onFrame(result);
+        }
+    }
+}</pre>
+<pre class="py2">from ultralytics import YOLO
+import cv2
+import numpy as np
+
+model = YOLO("weights/best.pt")
+stream = cv2.VideoCapture(0)
+
+while stream.isOpened():
+    ok, frame = stream.read()
+    if not ok:
+        break
+    result = model(frame, verbose=False)[0]
+    boxes = result.boxes.xyxy.cpu().numpy()
+    scores = result.boxes.conf.cpu().numpy()</pre>
+<pre class="cs3">public sealed class FramePipeline
+{
+    private readonly Channel&lt;Mat&gt; _frames;
+    private readonly CancellationToken _token;
+
+    public async Task ProcessAsync()
+    {
+        await foreach (var frame in _frames.Reader.ReadAllAsync(_token))
+        {
+            using var input = Preprocess(frame);
+            var detections = await DetectAsync(input);
+            Publish(detections);
+        }
+    }
+}</pre>
+<pre class="log">[19:04:12.104] capture  frame=10421  fps=61.8
+[19:04:12.120] preprocess  2.14 ms
+[19:04:12.126] inference   5.87 ms  cuda:0
+[19:04:12.128] nms         0.61 ms
+[19:04:12.129] objects=7   confidence&gt;0.72
+[19:04:12.136] publish     latency=11.2 ms
+[19:04:12.152] capture  frame=10422  fps=61.7</pre>
+<pre class="shader">float3 edge = abs(ddx(normal)) + abs(ddy(normal));
+float confidence = saturate(score * visibility);
+float3 overlay = lerp(frame.rgb, debugColor, confidence * 0.25);
+
+if (confidence &gt; threshold)
+{
+    output.rgb = overlay;
+    output.a = 1.0;
+}</pre>
+</div>
+<div aria-hidden="true" class="halftone"></div>
+<div aria-hidden="true" class="scanlines"></div>
+<main class="shell">
+<div class="topbar">
+<a aria-label="Вернуться к разделу Друзья" class="back-link" href="/links/#friends-links">← Друзья</a>
+<div class="page-mark">Pliestt Site / Friends</div>
+</div>
+<div aria-label="Паспорт страницы" class="issue">
+<span>ISSUE #704</span>
+<span class="signal">TOP SECRET</span>
+<span>2026</span>
+</div>
+<header class="hero">
+<div class="hero-inner">
+<div class="hero-kicker">легенда · филантроп · миллиардер</div>
+<h1 class="hero-title">SHacker704</h1>
+<div class="hero-sub">важными делами занимается</div>
+<a class="github-link" href="https://github.com/SHacker704" rel="noopener noreferrer" target="_blank">GitHub / SHacker704</a></div>
+</header>
+<div aria-label="Краткая сводка" class="status-strip">
+<div class="status-chip">STATUS: <strong>ONLINE</strong></div>
+<div class="status-chip">CLEARANCE: <strong>704</strong></div>
+<div class="status-chip">STACK: <strong>C# / PYTHON / CV</strong></div>
+<div class="status-chip">MISSION: <strong>IMPORTANT STUFF</strong></div>
+</div>
+<section aria-label="Профиль SHacker704" class="panels">
+<article class="panel cyan">
+<div class="panel-num">PANEL 01</div>
+<div aria-hidden="true" class="icon-box">💰</div>
+<h2 class="panel-title">МИЛЛИАРДЕР</h2>
+<p class="panel-text">Деньги - не цель. Деньги - инструмент. Каждый цент работает на человечество.</p>
+</article>
+<article class="panel yellow">
+<div class="panel-num">PANEL 02</div>
+<div aria-hidden="true" class="icon-box">🤝</div>
+<h2 class="panel-title">ФИЛАНТРОП</h2>
+<p class="panel-text">Строит. Вкладывает. Помогает. Тихо. Без пресс-релизов. Без фанфар.</p>
+</article>
+<article class="panel dark">
+<div class="panel-num">PANEL 03</div>
+<div aria-hidden="true" class="icon-box">🧠</div>
+<h2 class="panel-title">НЕЙРОСЕТИ</h2>
+<p class="panel-text">Обучает модели, которые видят то, что не видят люди. Компьютерное зрение - его оружие.</p>
+</article>
+<article class="panel dark">
+<div class="panel-num">PANEL 04</div>
+<div aria-hidden="true" class="icon-box">⚡</div>
+<h2 class="panel-title">ЛЕГЕНДА</h2>
+<p class="panel-text">Про него говорят шёпотом. О нём пишут код. Его имя - в коммитах закрытых репозиториев.</p>
+</article>
+</section>
+<section aria-label="Цитата" class="quote-zone">
+<blockquote class="speech">Пока другие считают деньги - я считаю градиенты.</blockquote>
+</section>
+<section aria-label="Сертификат" class="cert">
+<div>
+<p class="cert-kicker">Verification protocol / 704</p>
+<h2 class="cert-title">Официально подтверждено</h2>
+<p class="cert-text">Настоящий документ удостоверяет: данный субъект является легендой, филантропом и человеком, который занимается действительно важными делами. Печать поставлена лично. Обжалованию не подлежит.</p>
+</div>
+<div aria-label="Печать Путин царь" class="stamp">
+<div>ПУТИН<br/>ЦАРЬ<small>· CERTIFIED ·</small></div>
+</div>
+</section>
+<footer class="footer">
+<strong>SHacker704</strong> · конец выпуска · продолжение следует
+  </footer>
+</main>
+</body>
+</html>

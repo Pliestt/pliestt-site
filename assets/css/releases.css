@@ -1,0 +1,30 @@
+/* Release gallery helpers. Detail page layout lives in remaining-pages-070.css. */
+.release-tile-link{display:block;min-width:0;color:inherit;text-decoration:none;border-radius:24px}.release-tile-link .release-tile{height:100%}.release-tile-link .release-tile img{transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease}.release-tile-link:hover .release-tile img,.release-tile-link:focus-visible .release-tile img{transform:translateY(-3px);border-color:rgba(103,232,249,.3);box-shadow:0 22px 50px rgba(0,0,0,.3)}.release-tile-link:focus-visible{outline:2px solid rgba(103,232,249,.55);outline-offset:5px}.release-tile-link .release-tile figcaption{gap:1px;padding-top:12px}@media(max-width:860px){.release-card-main{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}.release-card-visual{padding:20px}.release-card-copy{padding:34px}.release-card-copy h1{font-size:clamp(2.7rem,13cqw,5rem)}.release-card-details.has-tracklist{grid-template-columns:1fr}.release-card-tracklist{padding:26px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.085)}}@media(max-width:680px){.release-detail-section{padding:26px 0 54px}.release-breadcrumb{margin-bottom:20px}.release-card{border-radius:24px}.release-card-main{grid-template-columns:1fr}.release-card-visual{padding:18px;border-right:0;border-bottom:1px solid rgba(255,255,255,.075)}.release-card-cover{border-radius:18px}.release-card-copy{container-type:normal;padding:28px 22px 30px}.release-card-copy h1{font-size:clamp(3rem,15vw,5.2rem)}.release-bandlink-button{width:100%;margin-top:24px}.release-card-details{gap:26px;padding:26px 22px 30px}.release-card-tracklist{padding-top:24px}.release-back-link{margin-top:20px}.release-tile-link{border-radius:18px}}
+.music-collection-actions{margin-top:22px}.music-collection-actions .button{max-width:100%;line-height:1.25;text-align:center}
+.release-cover-pending{display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:0;padding:12px;background:#11161d;color:var(--text-dim);text-align:center;font-size:.85rem;border-radius:12px}
+.id7-upcoming-release>.release-cover-pending{width:64px;font-size:.65rem;padding:4px}
+#releases .release-tile figcaption .release-list-meta{display:flex!important;align-items:center;justify-content:flex-end;gap:16px;flex-shrink:0}
+#releases .release-tile figcaption .release-list-kind{font-size:.85rem;color:var(--text-dim);font-weight:400;white-space:nowrap}
+#releases .release-tile figcaption .release-list-meta>span{display:inline!important}
+@media(max-width:600px){#releases .release-tile figcaption{flex-direction:column;align-items:flex-start!important;justify-content:center!important}#releases .release-tile figcaption .release-list-meta{justify-content:flex-start!important}}
+#telegram-releases{padding:0!important}
+#telegram-releases .telegram-catalog{min-width:0;margin:0}
+#telegram-releases summary{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+#telegram-releases summary::-webkit-details-marker{display:none}
+#telegram-releases summary::before{content:'›';flex:none;transition:transform .16s ease}
+#telegram-releases details[open]>summary::before{transform:rotate(90deg)}
+#telegram-releases .telegram-catalog>summary{font-size:1.25rem;font-weight:650;padding:18px 24px}
+#telegram-releases .telegram-rows{min-width:0;margin:0}
+#telegram-releases .telegram-release,#telegram-releases .telegram-album{min-width:0;margin:0;border-top:1px solid var(--line)}
+#telegram-releases .telegram-release{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px}
+#telegram-releases .telegram-release strong{min-width:0;overflow-wrap:anywhere}
+#telegram-releases .telegram-release span{flex:none;color:var(--text-dim);font-size:.85rem}
+#telegram-releases .telegram-album{padding:0}
+#telegram-releases .telegram-album>summary{padding:16px 24px;font-weight:600;line-height:1.6}
+#telegram-releases .telegram-album ol{margin:0 24px 12px;padding-left:28px;line-height:1.9;color:var(--text-soft);overflow-wrap:anywhere}
+#telegram-releases .telegram-album>a{display:inline-block;margin:0 24px 16px;padding:8px 0;font-weight:600}
+@media(max-width:600px){#telegram-releases .telegram-catalog>summary,#telegram-releases .telegram-release,#telegram-releases .telegram-album>summary{padding-left:18px;padding-right:18px}#telegram-releases .telegram-album ol{margin-left:18px;margin-right:18px}#telegram-releases .telegram-album>a{margin-left:18px;margin-right:18px}}
+@media(prefers-reduced-motion:reduce){#telegram-releases summary::before{transition:none}}
+html[data-motion="reduced"] #telegram-releases summary::before{transition:none}
+.release-tracklist strong{overflow-wrap:anywhere}
+@media(max-width:600px){#releases .release-tile figcaption{min-width:0!important;flex-wrap:wrap;gap:4px 12px!important}#releases .release-tile figcaption>strong{min-width:0;overflow-wrap:anywhere}#releases .release-tile figcaption .release-list-meta{gap:8px;font-size:.8rem}#releases .release-tile figcaption .release-list-kind{font-size:.75rem}.id7-upcoming-release>p{overflow-wrap:anywhere}}

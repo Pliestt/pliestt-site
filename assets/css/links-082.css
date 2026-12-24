@@ -1,0 +1,95 @@
+/* v0.8.2-dev.2.2 Links layout.
+   The five primary categories are packed into two independent columns so a
+   tall category does not force an empty row beside it. Friends intentionally
+   live in a separate full-width block. */
+.id7-links-main-groups{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:22px!important;
+  align-items:start!important;
+}
+.id7-links-main-groups .id7-links-column{
+  display:grid!important;
+  gap:22px!important;
+  align-content:start!important;
+  min-width:0;
+}
+.id7-links-main-groups .catalog-section{
+  width:100%!important;
+  margin:0!important;
+}
+.id7-friends-directory{
+  width:100%;
+  margin-top:12px!important;
+  padding:0!important;
+  overflow:hidden;
+  border-radius:15px;
+  background:#0e141b!important;
+}
+.id7-friends-directory .catalog-heading{
+  margin:0!important;
+  padding:18px 20px 14px!important;
+}
+.id7-friends-directory .catalog-heading h2{
+  margin:0!important;
+  font-size:1.08rem!important;
+  line-height:1.2!important;
+  letter-spacing:-.025em!important;
+  color:#b2bbc7!important;
+}
+.id7-friends-directory .catalog-count{display:none!important}
+.id7-friends-directory .friends-directory-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:0!important;
+  padding:0!important;
+}
+.id7-friends-directory .catalog-card{
+  display:grid!important;
+  grid-template-columns:36px minmax(0,1fr) auto!important;
+  gap:12px!important;
+  align-items:center!important;
+  min-height:64px!important;
+  margin:0!important;
+  padding:11px 20px!important;
+  border:0!important;
+  border-top:1px solid rgba(255,255,255,.035)!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.id7-friends-directory .catalog-card:nth-child(even){
+  border-left:1px solid rgba(255,255,255,.035)!important;
+}
+.id7-friends-directory .catalog-card:hover{
+  padding-left:20px!important;
+  padding-right:20px!important;
+  background:#151c24!important;
+}
+.id7-friends-directory .catalog-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:36px!important;
+  height:36px!important;
+  border-radius:10px!important;
+}
+.id7-friends-directory .catalog-icon>svg{
+  width:36px!important;
+  height:36px!important;
+}
+.id7-friends-directory .catalog-card strong{font-size:.92rem!important}
+.id7-friends-directory .catalog-card small{color:#77808d!important;font-size:.79rem!important}
+@media(max-width:760px){
+  .id7-links-main-groups{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:22px!important;
+  }
+  .id7-links-main-groups .id7-links-column{display:contents!important}
+  #media-links{order:1}
+  #music-links{order:2}
+  #rid-links{order:3}
+  #contact-links{order:4}
+  #other-links{order:5}
+  .id7-friends-directory .friends-directory-grid{grid-template-columns:1fr!important}
+  .id7-friends-directory .catalog-card:nth-child(even){border-left:0!important}
+}

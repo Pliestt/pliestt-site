@@ -85,3 +85,5 @@ if(root.hasAttribute("data-winter")){
 }
 window.PliesttPreferences=Object.freeze({defaults,load,current:load,save,apply,subscribe,season,reset:()=>save(defaults),restore,export:()=>({format,version:1,settings:load()})});
 })();
+
+if(location.hostname==="pliestt.su"&&navigator.onLine)addEventListener("load",()=>import("/assets/js/analytics.js?v=5a52239b69").catch(()=>{}),{once:true});

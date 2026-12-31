@@ -1,131 +1,87 @@
-(() => {
+(()=>{
 "use strict";
-const STORAGE_KEY = "pliestt.preferences.v1";
-const FORMAT = "pliestt-settings";
-const FORMAT_VERSION = 1;
-const MAX_STORED_BYTES = 8192;
-const DEFAULTS = Object.freeze({
-motion: "system",
-effects: "on",
-text: "normal",
-reading: "normal",
-progress: "on",
-backToTop: "on",
-resume: "off",
-sectionTools: "on",
+const key="pliestt.preferences.v1",format="pliestt-settings",root=document.documentElement;
+const fonts="default sans serif dyslexic",level="normal low high";
+const choices={
+ motion:"system full reduced",text:"normal small large",
+ pageFont:fonts,bookFont:fonts,wikiFont:fonts,
+ intensity:level,grainPower:level,grainSize:level,grainDensity:level,
+ reading:"normal narrow wide",leading:"normal compact airy",readSize:"normal small large xl"
+};
+const defaults=Object.freeze({
+ ...Object.fromEntries(Object.entries(choices).map(([k,v])=>[k,v.split(" ")[0]])),
+ effects:"on",grain:"on",mist:"off",readerEvents:"off",pulse:"off",vignette:"on",events:"on",garland:"on",
+ reader:"off",bookPanel:"on",wikiPanel:"off",bookFold:"off",wikiFold:"off",
+ mapPanel:"off",mapInspect:"off",mapLayers:"default",sections:"interface",
+ focusRings:"on",progress:"on",backToTop:"on",resume: "off",sectionTools:"on"
 });
-const ALLOWED = Object.freeze({
-motion: new Set(["system", "full", "reduced"]),
-effects: new Set(["on", "off"]),
-text: new Set(["normal", "large"]),
-reading: new Set(["normal", "wide"]),
-progress: new Set(["on", "off"]),
-backToTop: new Set(["on", "off"]),
-resume: new Set(["on", "off"]),
-sectionTools: new Set(["on", "off"]),
-});
-const isPlainObject = (value) =>
-Boolean(value) && typeof value === "object" && !Array.isArray(value);
-const sanitize = (value) => {
-const source = isPlainObject(value) ? value : {};
-return Object.fromEntries(
-Object.entries(DEFAULTS).map(([key, fallback]) => [
-key,
-ALLOWED[key].has(source[key]) ? source[key] : fallback,
-]),
-);
-};
-let currentState = null;
-const readStored = () => {
-try {
-const raw = window.localStorage.getItem(STORAGE_KEY) || "{}";
-if (raw.length > MAX_STORED_BYTES) {
-window.localStorage.removeItem(STORAGE_KEY);
-return { ...DEFAULTS };
+function sanitize(source){
+ const p={...defaults};
+ for(const k in p){
+  const v=source?.[k];
+  if(typeof v!=="string")continue;
+  if(k==="mapLayers"||k==="sections"?/^[a-z,-]{0,180}$/.test(v):(choices[k]||"on off").split(" ").includes(v))p[k]=v;
+ }
+ return p;
 }
-return sanitize(JSON.parse(raw));
-} catch {
-return { ...DEFAULTS };
+let state;
+const load=()=>({...state});
+const on=k=>state[k]==="on";
+const preview=isSecureContext&&location.protocol==="http:"&&new URLSearchParams(location.search).get("winter")==="1";
+function season(){
+ const now=new Date(),y=now.getFullYear();
+ const dates=[new Date(y,0,8),new Date(y,2,1),new Date(y,11,1),new Date(y,11,25),new Date(y+1,0,8)];
+ const i=dates.findIndex(d=>d>now),holiday=preview||i===0||i===4;
+ const reading=on("reader")&&/^\/rid\/(wiki|engels)\/[^/]+\/[^/]+\//.test(location.pathname);
+ const winter=(preview||i!==2)&&on("events")&&on("effects")&&(!reading||on("readerEvents"));
+ root.toggleAttribute("data-holidays",holiday);
+ root.toggleAttribute("data-winter",winter);
+ root.toggleAttribute("data-lights",winter&&holiday&&on("garland"));
+ return +dates[i];
 }
-};
-const load = () => ({ ...(currentState || readStored()) });
-const apply = (preferences) => {
-const safe = sanitize(preferences);
-const root = document.documentElement;
-root.dataset.motion = safe.motion;
-root.dataset.effects = safe.effects;
-root.dataset.text = safe.text;
-root.dataset.reading = safe.reading;
-root.dataset.progress = safe.progress;
-root.dataset.backToTop = safe.backToTop;
-root.dataset.resume = safe.resume;
-root.dataset.sectionTools = safe.sectionTools;
-currentState = safe;
-return { ...safe };
-};
-const notify = (state) => {
-window.dispatchEvent(new CustomEvent("pliestt:preferenceschange", { detail: { ...state } }));
-};
-const save = (preferences) => {
-const safe = apply(preferences);
-try {
-window.localStorage.setItem(STORAGE_KEY, JSON.stringify(safe));
-} catch {
+function apply(p){
+ state=sanitize(p);
+ for(const k in state)if(!k.endsWith("Font")&&!k.startsWith("map")&&k!=="sections")root.dataset[k]=state[k];
+ const path=location.pathname;
+ root.dataset.font=path.startsWith("/rid/wiki/")?state.wikiFont:path.startsWith("/rid/engels/")?state.bookFont:state.pageFont;
+ season();
+ return load();
 }
-notify(safe);
-return safe;
-};
-const reset = () => {
-try {
-window.localStorage.removeItem(STORAGE_KEY);
-} catch {
+function save(p){
+ const next=apply(p);
+ try{
+  if(p===defaults)localStorage.removeItem(key);
+  else localStorage.setItem(key,JSON.stringify(next));
+ }catch{
+  window.PliesttUI?.toast("Настройки действуют только до перезагрузки. Хранилище недоступно.",{tone:"error"});
+ }
+ dispatchEvent(new CustomEvent("pliestt:preferenceschange",{detail:next}));
+ return next;
 }
-const safe = apply(DEFAULTS);
-notify(safe);
-return safe;
-};
-const exportData = () => ({
-format: FORMAT,
-version: FORMAT_VERSION,
-settings: load(),
-});
-const restore = (payload) => {
-if (!isPlainObject(payload)) {
-throw new TypeError("Резервная копия должна быть JSON-объектом");
+function restore(data){
+ const wrapped=Object.hasOwn(data??{},"format");
+ if(wrapped&&(data.format!==format||data.version!==1))throw TypeError("Неподдерживаемая копия");
+ const p=wrapped?data.settings:data;
+ const keys=Object.keys(defaults).filter(k=>Object.hasOwn(p??{},k));
+ if(!keys.length)throw TypeError("Нет настроек сайта");
+ const clean=sanitize(p);
+ if(keys.some(k=>p[k]!==clean[k]))throw TypeError("Недопустимое значение настройки");
+ return save({...state,...p});
 }
-const wrapped = Object.prototype.hasOwnProperty.call(payload, "format");
-if (wrapped && payload.format !== FORMAT) {
-throw new TypeError("Неизвестный формат резервной копии");
+function subscribe(fn){
+ const listener=e=>fn({...e.detail});
+ addEventListener("pliestt:preferenceschange",listener);
+ return ()=>removeEventListener("pliestt:preferenceschange",listener);
 }
-if (wrapped && payload.version !== FORMAT_VERSION) {
-throw new TypeError("Версия резервной копии не поддерживается");
+try{
+ const raw=localStorage.getItem(key);
+ apply(raw&&raw.length<=8192?JSON.parse(raw):defaults);
+}catch{apply(defaults)}
+if(on("effects")&&on("grain"))new Image().src="/assets/img/grain"+({low:"-low",high:"-high"}[state.grainDensity]||"")+".svg";
+if(root.hasAttribute("data-winter")){
+ const frost=new Image();
+ frost.fetchPriority="high";
+ frost.src="/assets/img/frost.svg";
 }
-const source = wrapped ? payload.settings : payload;
-if (!isPlainObject(source)) {
-throw new TypeError("В резервной копии отсутствуют настройки");
-}
-const hasKnownKey = Object.keys(DEFAULTS).some((key) =>
-Object.prototype.hasOwnProperty.call(source, key),
-);
-if (!hasKnownKey) throw new TypeError("В резервной копии нет поддерживаемых параметров");
-return save(source);
-};
-const subscribe = (listener) => {
-if (typeof listener !== "function") return () => {};
-const handler = (event) => listener({ ...event.detail });
-window.addEventListener("pliestt:preferenceschange", handler);
-return () => window.removeEventListener("pliestt:preferenceschange", handler);
-};
-apply(readStored());
-window.PliesttPreferences = Object.freeze({
-defaults: DEFAULTS,
-load,
-save,
-reset,
-apply,
-subscribe,
-current: load,
-export: exportData,
-restore,
-});
+window.PliesttPreferences=Object.freeze({defaults,load,current:load,save,apply,subscribe,season,reset:()=>save(defaults),restore,export:()=>({format,version:1,settings:load()})});
 })();

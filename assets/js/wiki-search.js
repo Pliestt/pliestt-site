@@ -19,6 +19,9 @@ const status = document.getElementById("wiki-search-status");
 const clear = document.querySelector("[data-wiki-search-clear]");
 const typeLabel = { article: "Статья", section: "Раздел статьи", category: "Раздел", term: "Термин" };
 const objectLabel = {
+"geography-object":"Географический объект", "state":"Государство", "historical-period":"Исторический период",
+    "god":"Божество", "character-index":"Указатель персонажей", "society":"Общество",
+    "market":"Рынок", "historical-geography":"Историческая география", "material":"Материал",
 region: "Регион", country: "Государство", species: "Вид", subspecies: "Подвид",
 lineage: "Линия", person: "Персонаж", angel: "Ангел", organization: "Организация",
 "magical-structure": "Магическая структура", index: "Хаб / индекс", system: "Системная статья",
@@ -31,15 +34,9 @@ concept: "Концепция", reference: "Справочник",
 };
 let index = [];
 let loading = false;
-let loaded = false;
-let loadPromise = null;
+const parts=[null,null];
 const scoreItem = (item, query) => {
-const title = normalizeText(item.title);
-const aliases = (item.aliases || []).map(normalizeText);
-const keywords = (item.keywords || []).map(normalizeText);
-const description = normalizeText(item.description);
-const categoryText = normalizeText(item.categoryLabel);
-const context = normalizeText(item.context);
+const [title,aliases,keywords,description,categoryText,context]=item.normal;
 let score = -1;
 let reason = "";
 let exact = false;
@@ -94,9 +91,7 @@ results.textContent = "";
 if (!query) {
 results.hidden = true;
 if (status) {
-status.textContent = loading
-? "Индекс Wiki загружается."
-: "Введите название, термин или ключевое слово.";
+status.textContent=loading?"Индекс Wiki загружается.":"";
 }
 return;
 }
@@ -104,13 +99,13 @@ const ranked = index
 .filter((item) => selected === "all" || item.category === selected)
 .map((item) => scoreItem(item, query))
 .filter(Boolean)
-.sort((a, b) => b.score - a.score || normalizeText(a.item.title).localeCompare(normalizeText(b.item.title), "ru"));
+.sort((a, b) => b.score - a.score || a.item.normal[0].localeCompare(b.item.normal[0],"ru"));
 const filtered = ranked.slice(0, 12);
 results.hidden = false;
 if (!filtered.length) {
 const empty = document.createElement("div");
 empty.className = "wiki-search-empty";
-empty.textContent = index.length
+empty.textContent = loading?"Идёт поиск…":index.length
 ? "Ничего не найдено. Попробуйте другое слово или раздел."
 : "Индекс поиска временно недоступен. Используйте разделы Wiki.";
 results.append(empty);
@@ -137,12 +132,11 @@ results.append(link);
 }
 if (status) {
 const exactCount = ranked.filter((match) => match.exact).length;
-status.textContent = `${exactCount ? `Точных совпадений: ${exactCount} · ` : ""}Найдено: ${ranked.length}${ranked.length > 12 ? " · показаны первые 12" : ""}`;
+status.textContent=loading?"Идёт поиск…":parts.includes(null)?"Индекс загружен не полностью. Повторите поиск.":`${exactCount ? `Точных совпадений: ${exactCount} · ` : ""}Найдено: ${ranked.length}${ranked.length > 12 ? " · показаны первые 12" : ""}`;
 }
 };
 const decodeIndex = (data) => {
-if (!data || !Array.isArray(data.items)) return [];
-if (data.v !== 2) return data.items.filter((item) => item && typeof item === "object");
+if(data?.v!==2||!Array.isArray(data.items))return [];
 const categories = Array.isArray(data.categories) ? data.categories : [];
 const objectTypes = Array.isArray(data.objectTypes) ? data.objectTypes : [];
 const typeMap = { c: "category", a: "article", s: "section", t: "term" };
@@ -165,35 +159,31 @@ contentChars: Number(row[9]) || 0,
 };
 }).filter(Boolean);
 };
-const loadIndex = async () => {
-if (loaded) return index;
-if (loadPromise) return loadPromise;
-loading = true;
+async function prepareSearch(){
+if(loading||!parts.includes(null))return;
+loading=true;
 render();
-loadPromise = (async () => {
-try {
-const data = await fetchJson("/rid/wiki/search-index.json");
-index = decodeIndex(data)
-.map((item) => ({ ...item, url: safeWikiUrl(item.url) }))
-.filter((item) => item.url);
-loaded = true;
-return index;
-} catch (error) {
-console.warn("[Pliestt] Индекс Wiki недоступен.", error);
-index = [];
-return index;
-} finally {
-loading = false;
-loadPromise = null;
+await Promise.all(["index","sections"].map(async(name,i)=>{
+ if(parts[i])return;
+ try{
+  const rows=decodeIndex(await fetchJson("/rid/wiki/search-"+name+".json"));
+  const data=rows.map(r=>({...r,url:safeWikiUrl(r.url)})).filter(r=>r.url);
+  if(!data.length)return;
+  for(const r of data){
+   const n=normalizeText;
+   r.normal=[n(r.title),r.aliases.map(n),r.keywords.map(n),n(r.description),n(r.categoryLabel),n(r.context)];
+  }
+  parts[i]=data;
+  index=parts.flat().filter(Boolean);
+  render();
+ }catch{}
+}));
+loading=false;
 render();
 }
-})();
-return loadPromise;
-};
-const prepareSearch = () => { if (!loaded && !loading) loadIndex(); };
-search.addEventListener("focus", prepareSearch, { once: true });
+search.addEventListener("focus", prepareSearch);
 search.addEventListener("pointerenter", prepareSearch, { once: true });
-search.addEventListener("input", () => { prepareSearch(); render(); });
+search.addEventListener("input",()=>{if(search.value)prepareSearch();render()});
 category?.addEventListener("change", () => { prepareSearch(); render(); });
 clear?.addEventListener("click", () => {
 search.value = "";
@@ -219,7 +209,7 @@ tag !== "TEXTAREA"
 event.preventDefault();
 prepareSearch();
 search.focus();
-search.scrollIntoView({ behavior: "smooth", block: "center" });
+search.scrollIntoView({block:"center"});
 }
 });
 render();

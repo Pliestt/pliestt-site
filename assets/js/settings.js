@@ -1,54 +1,61 @@
+import extras from "./settings-effects.js?v=1.0.0";
 (() => {
 "use strict";
-const ensureRemainingUiStyle = () => {
-if (document.querySelector("link[data-remaining-ui-style]")) return;
-const link = document.createElement("link");
+const make=tag=>document.createElement(tag);
+const ensureRemainingUiStyle=() => {
+const current=document.querySelector("link[data-remaining-ui-style]");
+if(current)return current;
+const link=make("link");
 link.rel = "stylesheet";
-link.href = "/assets/css/remaining-ui-070.css?v=0.8.4.2&rev=20261202";
+link.href = "/assets/css/remaining-ui-070.css?v=1.0.0&rev=20261202";
 link.dataset.remainingUiStyle = "";
 document.head.append(link);
+return link;
 };
-ensureRemainingUiStyle();
+const sheet=ensureRemainingUiStyle();
+const styled=sheet.sheet?null:new Promise(done=>sheet.onload=sheet.onerror=done);
 try {
-const preferences = window.PliesttPreferences;
-const ui = window.PliesttUI;
+const preferences=window.PliesttPreferences;
+const ui=window.PliesttUI;
 if (!preferences || !ui || document.getElementById("site-settings")) return;
-let state = preferences.current();
-const controls = new Map();
-const armedButtons = new WeakMap();
-const dialog = document.createElement("dialog");
+let state=preferences.current();
+const controls=new Map();
+const armedButtons=new WeakMap();
+const dialog=make("dialog");
 dialog.className = "settings-dialog";
 dialog.id = "site-settings";
 dialog.setAttribute("aria-labelledby", "site-settings-title");
-const panel = document.createElement("div");
+const panel=make("div");
 panel.className = "settings-panel";
-const header = document.createElement("header");
+const header=make("header");
 header.className = "settings-header";
-const headingGroup = document.createElement("div");
-const title = document.createElement("h2");
+const headingGroup=make("div");
+const title=make("h2");
 title.id = "site-settings-title";
 title.textContent = "Настройки";
 headingGroup.append(title);
-const closeIcon = document.createElement("button");
+const closeIcon=make("button");
 closeIcon.className = "settings-close";
 closeIcon.type = "button";
 closeIcon.dataset.dialogClose = "";
 closeIcon.setAttribute("aria-label", "Закрыть настройки");
 closeIcon.textContent = "×";
 header.append(headingGroup, closeIcon);
-const content = document.createElement("div");
+const content=make("div");
 content.className = "settings-content";
-const status = document.createElement("p");
+const status=make("p");
 status.className = "settings-status";
 status.setAttribute("aria-live", "polite");
 status.textContent = "Изменения применяются сразу.";
-const groups = [
+const groups=[
 {
 id: "interface",
 title: "Интерфейс",
-description: "Общий вид, анимации и размер текста.",
 fields: [
 {
+key:"focusRings",title:"Выделение при навигации с Tab",description:"Показывать рамку клавиатурного фокуса.",
+options:[["on","Включено"],["off","Выключено"]]
+},{
 key: "motion",
 title: "Анимации",
 description: "Управляет появлением элементов и плавной прокруткой.",
@@ -59,19 +66,11 @@ options: [
 ],
 },
 {
-key: "effects",
-title: "Фоновое оформление",
-description: "Свечение и декоративная текстура страниц.",
-options: [
-["on", "Включено"],
-["off", "Отключено"],
-],
-},
-{
 key: "text",
 title: "Размер текста",
-description: "Увеличивает основной текст без масштабирования браузера.",
+description: "Меняет размер текста на всех страницах.",
 options: [
+["small", "Уменьшенный"],
 ["normal", "Стандартный"],
 ["large", "Увеличенный"],
 ],
@@ -79,20 +78,57 @@ options: [
 ],
 },
 {
+id: "fonts",
+title: "Шрифты",
+fields: [
+["pageFont", "Страницы сайта", "Все разделы, кроме книг и Wiki."],
+["bookFont", "Книги", "Книжные проекты и главы."],
+["wikiFont", "Rid Wiki", "Разделы и статьи энциклопедии."],
+].map(([key, title, description]) => ({
+key, title, description,
+options: [
+["default", "По умолчанию"],
+["sans", "Без засечек"],
+["serif", "С засечками"],
+["dyslexic", "Для дислексии"],
+],
+})),
+},
+{
 id: "reading",
-title: "Чтение и навигация",
-description: "Инструменты длинных страниц и статей Wiki.",
+title: "Чтение",
+
 fields: [
 {
 key: "reading",
-title: "Ширина статей Wiki",
-description: "Расширяет область чтения на больших экранах.",
+title: "Ширина текста",
+description: "Для глав и статей на больших экранах.",
 options: [
+["narrow", "Узкая"],
 ["normal", "Стандартная"],
 ["wide", "Широкая"],
 ],
 },
 {
+key:"bookPanel",title:"Панель чтения в книгах",description:"В главах книг.",
+options:[["on","Показывать"],["off","Скрыть"]]
+},{
+key:"wikiPanel",title:"Панель чтения в Rid Wiki",description:"В статьях Wiki.",
+options:[["on","Показывать"],["off","Скрыть"]]
+},{
+key:"reader",title:"Режим чтения",description:"Убирает лишние панели в главах и статьях.",
+options:[["off","Обычный"],["on","Чтение"]]
+},{
+key:"readSize",title:"Размер при чтении",description:"Дополняет общий размер текста.",
+options:[["small","Меньше"],["normal","Обычный"],["large","Крупнее"],["xl","Очень крупный"]]
+},{
+key:"leading",title:"Межстрочный интервал",description:"В книгах и статьях Wiki.",
+options:[["compact","Плотный"],["normal","Обычный"],["airy","Свободный"]]
+},{
+key:"resume",title:"Сохранение позиции Wiki и книг",description:"Запоминать позицию в каждой главе и статье.",
+options:[["on","Включено"],["off","Выключено"]]
+}]},
+{id:"navigation",title:"Навигация",fields:[{
 key: "progress",
 title: "Прогресс чтения",
 description: "Тонкая полоса сверху только на длинных страницах.",
@@ -111,15 +147,6 @@ options: [
 ],
 },
 {
-key: "resume",
-title: "Сохранение позиции Wiki",
-description: "Запоминает место в статье и показывает плашку «Позиция сохранена». По умолчанию отключено.",
-options: [
-["on", "Включено"],
-["off", "Отключено"],
-],
-},
-{
 key: "sectionTools",
 title: "Инструменты разделов Wiki",
 description: "Активное оглавление и копирование ссылок на заголовки.",
@@ -130,34 +157,50 @@ options: [
 },
 ],
 },
+...extras
 ];
-const syncControls = () => {
+const sections=new Map();
+function syncControls(target){
+ const open=state.sections.split(",");
+ for(const [id,item] of sections){
+  item.show(open.includes(id)||id===target);
+  content.append(item.section);
+ }
+ if(sections.has(target))content.prepend(sections.get(target).section);
 controls.forEach((control, key) => {
 control.value = state[key];
 });
 };
-const createField = (definition) => {
-const field = document.createElement("label");
+const createField=(definition) => {
+const field=make("label");
 field.className = "settings-field";
-const copy = document.createElement("span");
+const copy=make("span");
 copy.className = "settings-field-copy";
-const strong = document.createElement("strong");
+const strong=make("strong");
 strong.textContent = definition.title;
-const small = document.createElement("small");
+const small=make("small");
 small.textContent = definition.description;
 copy.append(strong, small);
-const select = document.createElement("select");
+const select=make("select");
+if ("HTMLSelectedContentElement" in window) {
+const button=make("button");
+button.type = "button";
+button.append(make("selectedcontent"));
+select.append(button);
+}
 select.name = definition.key;
 select.setAttribute("aria-label", definition.title);
 definition.options.forEach(([value, label]) => {
-const option = document.createElement("option");
+const option=make("option");
 option.value = value;
 option.textContent = label;
 select.append(option);
 });
 select.value = state[definition.key];
 select.addEventListener("change", () => {
-state = preferences.save({ ...state, [definition.key]: select.value });
+const apply=()=>{state=preferences.save({...preferences.current(),[definition.key]:select.value})};
+if(definition.key==="reader"&&window.PliesttReader)window.PliesttReader.change(apply);
+else apply();
 if (state.motion === "reduced") {
 document.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
 }
@@ -167,101 +210,112 @@ controls.set(definition.key, select);
 field.append(copy, select);
 return field;
 };
-groups.forEach((group) => {
-const section = document.createElement("section");
-section.className = "settings-section";
-section.setAttribute("aria-labelledby", `settings-${group.id}-title`);
-const sectionHeader = document.createElement("header");
-sectionHeader.className = "settings-section-header";
-const sectionTitle = document.createElement("h3");
-sectionTitle.id = `settings-${group.id}-title`;
-sectionTitle.textContent = group.title;
-sectionHeader.append(sectionTitle);
-const fields = document.createElement("div");
-fields.className = "settings-fields";
-group.fields.forEach((definition) => fields.append(createField(definition)));
-section.append(sectionHeader, fields);
-content.append(section);
-});
-const dataSection = document.createElement("section");
-dataSection.className = "settings-section settings-data-section";
-dataSection.setAttribute("aria-labelledby", "settings-data-title");
-const dataHeader = document.createElement("header");
-dataHeader.className = "settings-section-header";
-const dataTitle = document.createElement("h3");
-dataTitle.id = "settings-data-title";
-dataTitle.textContent = "Локальные данные";
-dataHeader.append(dataTitle);
-const dataSummary = document.createElement("p");
+function add(id,title,fields){
+ const section=make("section"),button=make("button"),drawer=make("div");
+ section.className="settings-section";
+ button.className="settings-section-header";
+ button.type="button";
+ drawer.id="settings-"+id;
+ button.id=drawer.id+"-title";
+ button.textContent=title;
+ button.setAttribute("aria-controls",drawer.id);
+ section.setAttribute("aria-labelledby",button.id);
+ drawer.className="settings-drawer";
+ drawer.append(fields);
+ section.append(button,drawer);
+ function show(on){
+  button.setAttribute("aria-expanded",on);
+  drawer.inert=!on;
+ }
+ sections.set(id,{section,show});
+ button.onclick=()=>{
+  const p=preferences.current(),ids=new Set(p.sections.split(",").filter(k=>sections.has(k)));
+  const on=drawer.inert;
+  show(on);
+  if(on)ids.add(id);else ids.delete(id);
+  state=preferences.save({...p,sections:[...ids].join(",")});
+ };
+}
+for(const group of groups){
+ const fields=make("div");
+ fields.className="settings-fields";
+ fields.append(...group.fields.map(createField));
+ add(group.id,group.title,fields);
+}
+const dataSection=make("div");
+dataSection.className="settings-local";
+const dataSummary=make("p");
 dataSummary.className = "settings-data-summary";
-const dataActions = document.createElement("div");
+const dataActions=make("div");
 dataActions.className = "settings-data-actions settings-data-actions-compact";
-const readingClear = document.createElement("button");
+const readingClear=make("button");
 readingClear.type = "button";
 readingClear.className = "button button-ghost";
 readingClear.textContent = "Очистить позиции чтения";
-const clearAll = document.createElement("button");
+const clearAll=make("button");
 clearAll.type = "button";
 clearAll.className = "button button-ghost settings-danger";
 clearAll.textContent = "Удалить все локальные данные";
-dataActions.append(readingClear, clearAll);
-const transfer = document.createElement("details");
+const marks=make("button");
+marks.hidden=!window.PliesttReading;
+marks.className="button button-secondary";
+marks.textContent="Мои закладки";
+marks.addEventListener("click",()=>readingApi()?.open(marks));
+dataActions.append(marks,readingClear,clearAll);
+const transfer=make("div");
 transfer.className = "settings-transfer";
-const transferSummary = document.createElement("summary");
+const transferSummary=make("h3");
 transferSummary.textContent = "Резервная копия настроек";
-const transferBody = document.createElement("div");
-transferBody.className = "settings-transfer-body";
-const transferIntro = document.createElement("p");
+const transferIntro=make("p");
 transferIntro.textContent =
-"Скопируйте JSON для переноса параметров между браузерами. Позиции чтения в копию не входят.";
-const transferField = document.createElement("textarea");
+"Скопируйте JSON для переноса параметров между браузерами. Позиции и закладки в копию не входят.";
+const transferField=make("textarea");
 transferField.rows = 7;
 transferField.maxLength = 16384;
 transferField.autocomplete = "off";
 transferField.spellcheck = false;
 transferField.setAttribute("aria-label", "Резервная копия настроек в формате JSON");
 transferField.placeholder = "Создайте резервную копию или вставьте JSON для импорта.";
-const transferActions = document.createElement("div");
+const transferActions=make("div");
 transferActions.className = "settings-transfer-actions";
-const exportButton = document.createElement("button");
+const exportButton=make("button");
 exportButton.type = "button";
 exportButton.className = "button button-secondary";
 exportButton.textContent = "Создать и скопировать";
-const importButton = document.createElement("button");
+const importButton=make("button");
 importButton.type = "button";
 importButton.className = "button button-ghost";
 importButton.textContent = "Применить из JSON";
 transferActions.append(exportButton, importButton);
-transferBody.append(transferIntro, transferField, transferActions);
-transfer.append(transferSummary, transferBody);
-dataSection.append(dataHeader, dataSummary, dataActions, transfer);
-content.append(dataSection);
-const actions = document.createElement("div");
+transfer.append(transferSummary,transferIntro,transferField,transferActions);
+dataSection.append(dataSummary,dataActions,transfer);
+add("data","Локальные данные",dataSection);
+const actions=make("div");
 actions.className = "settings-actions";
-const reset = document.createElement("button");
+const reset=make("button");
 reset.className = "button button-ghost settings-reset";
 reset.type = "button";
 reset.textContent = "Сбросить настройки";
-const done = document.createElement("button");
+const done=make("button");
 done.className = "button button-primary settings-done";
 done.type = "button";
 done.textContent = "Готово";
 actions.append(reset, done);
-const scroll = document.createElement('div');
+const scroll=make('div');
 scroll.className = 'settings-scroll';
 scroll.append(content);
 panel.append(header, scroll, status, actions);
 dialog.append(panel);
-const readingApi = () => window.PliesttReading;
-const eggsApi = () => window.PliesttEasterEggs;
-const refreshDataSummary = () => {
-const positions = Number(readingApi()?.count?.() || 0);
+const readingApi=() => window.PliesttReading;
+const eggsApi=() => window.PliesttEasterEggs;
+const refreshDataSummary=() => {
+const positions=Number(readingApi()?.count?.() || 0);
 dataSummary.textContent = positions
 ? `Сохранено позиций чтения: ${positions}.`
 : "Сохранённых позиций чтения нет.";
 readingClear.disabled = positions === 0;
 };
-const copyText = async (text) => {
+const copyText=async (text) => {
 if (navigator.clipboard?.writeText && window.isSecureContext) {
 await navigator.clipboard.writeText(text);
 return true;
@@ -270,8 +324,8 @@ transferField.focus();
 transferField.select();
 return document.execCommand("copy");
 };
-const armAction = (button, prompt, action) => {
-const armed = armedButtons.get(button);
+const armAction=(button, prompt, action) => {
+const armed=armedButtons.get(button);
 if (armed) {
 window.clearTimeout(armed.timer);
 armedButtons.delete(button);
@@ -279,43 +333,45 @@ button.textContent = armed.label;
 action();
 return;
 }
-const label = button.textContent;
+const label=button.textContent;
 button.textContent = prompt;
 status.textContent = "Подтвердите действие повторным нажатием.";
-const timer = window.setTimeout(() => {
+const timer=window.setTimeout(() => {
 armedButtons.delete(button);
 button.textContent = label;
 }, 4500);
 armedButtons.set(button, { label, timer });
 };
-const resetArmedButtons = () => {
+const resetArmedButtons=() => {
 [readingClear, clearAll, reset].forEach((button) => {
-const armed = armedButtons.get(button);
+const armed=armedButtons.get(button);
 if (!armed) return;
 window.clearTimeout(armed.timer);
 button.textContent = armed.label;
 armedButtons.delete(button);
 });
 };
-const openDialog = (trigger = document.activeElement) => {
+const openDialog=async (trigger = document.activeElement,section) => {
+if(styled)await styled;
+preferences.season();
 state = preferences.current();
-syncControls();
+syncControls(section);
 refreshDataSummary();
 resetArmedButtons();
 transferField.value = "";
-transfer.open = false;
 status.textContent = "Изменения применяются сразу.";
 document.body.classList.add("settings-open");
-const mobileMenuButton = document.querySelector(".menu-button");
+const mobileMenuButton=document.querySelector(".menu-button");
 const focusTarget =
 trigger instanceof Element &&
 trigger.closest(".main-nav") &&
 window.matchMedia("(max-width: 860px)").matches
 ? mobileMenuButton
 : trigger;
-ui.openDialog(dialog, focusTarget);
+ui.openDialog(dialog,focusTarget);
+scroll.scrollTop=0;
 };
-const closeDialog = () => {
+const closeDialog=() => {
 resetArmedButtons();
 document.body.classList.remove("settings-open");
 ui.closeDialog(dialog);
@@ -330,27 +386,30 @@ status.textContent = "Настройки возвращены к стандар�
 });
 readingClear.addEventListener("click", () => {
 armAction(readingClear, "Нажмите ещё раз", () => {
-readingApi()?.clear?.();
+if(readingApi()?.clear()===false){status.textContent="Хранилище недоступно.";return}
 refreshDataSummary();
 status.textContent = "Позиции чтения удалены.";
 });
 });
 clearAll.addEventListener("click", () => {
-armAction(clearAll, "Подтвердить удаление", () => {
+armAction(clearAll, "Подтвердить удаление", async () => {
 state = preferences.reset();
-readingApi()?.clear?.();
+const cleared=readingApi()?.clear(true);
 eggsApi()?.reset?.();
 syncControls();
 transferField.value = "";
 refreshDataSummary();
-status.textContent = "Все локальные данные сайта удалены.";
+try{
+ if("caches" in window&&await caches.has("pliestt-reader-v1"))await (await window.PliesttActions.load("/assets/js/offline.js")).clear();
+ status.textContent=cleared===false?"Удалены не все данные.":"Локальные данные удалены.";
+}catch{status.textContent="Не удалось очистить офлайн-библиотеку."}
 });
 });
 exportButton.addEventListener("click", async () => {
-const value = JSON.stringify(preferences.export(), null, 2);
+const value=JSON.stringify(preferences.export(), null, 2);
 transferField.value = value;
 try {
-const copied = await copyText(value);
+const copied=await copyText(value);
 status.textContent = copied
 ? "Резервная копия создана и скопирована."
 : "Резервная копия создана. Скопируйте её вручную.";
@@ -360,10 +419,10 @@ status.textContent = "Резервная копия создана. Скопир
 });
 importButton.addEventListener("click", () => {
 try {
-const raw = transferField.value.trim();
+const raw=transferField.value.trim();
 if (!raw) throw new TypeError("поле пустое");
 if (raw.length > 16384) throw new TypeError("файл настроек слишком большой");
-const payload = JSON.parse(raw);
+const payload=JSON.parse(raw);
 state = preferences.restore(payload);
 syncControls();
 status.textContent = "Настройки из резервной копии применены.";
@@ -379,10 +438,6 @@ document.body.classList.remove("settings-open");
 }
 });
 ui.on("reading:cleared", refreshDataSummary);
-document.querySelectorAll("[data-site-action='settings.open']").forEach((trigger) => {
-trigger.setAttribute("aria-haspopup", "dialog");
-trigger.setAttribute("aria-controls", "site-settings");
-});
 document.body.append(dialog);
 window.PliesttSettings = Object.freeze({
 open: openDialog,

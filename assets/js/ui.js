@@ -23,12 +23,13 @@ bus.addEventListener(name, handler);
 return () => bus.removeEventListener(name, handler);
 };
 const isOpen = (dialog) =>
-Boolean(dialog && (dialog.open || dialog.hasAttribute("open")));
+!!dialog?.hasAttribute("open");
 const openDialog = (dialog, trigger = document.activeElement) => {
 if (!(dialog instanceof HTMLElement)) return false;
 if (activeDialog && activeDialog !== dialog) closeDialog(activeDialog, false);
 if (isOpen(dialog)) return true;
-if (trigger instanceof HTMLElement) returnFocus.set(dialog, trigger);
+if(trigger?.closest?.(".main-nav")&&!trigger.offsetWidth)trigger=document.querySelector(".menu-button");
+if(trigger instanceof HTMLElement)returnFocus.set(dialog,trigger);
 document.body.classList.add("ui-overlay-open");
 activeDialog = dialog;
 if (typeof dialog.showModal === "function") dialog.showModal();
@@ -93,7 +94,7 @@ await handler({ name, ...context });
 emit("action:run", { name, ...context });
 return true;
 } catch (error) {
-console.warn(`[Pliestt] Действие ${name} не выполнено.`, error);
+toast("Не удалось загрузить. Повторите попытку.",{tone:"error"});
 emit("action:error", { name, error });
 return false;
 }
@@ -133,7 +134,7 @@ return remove;
 const JSON_LIMITS = new Map([
 ["/assets/data/changelog.json", 96 * 1024],
 ["/rid/wiki/search-index.json", 512 * 1024],
-["/rid/wiki/generated-articles.json", 256 * 1024],
+["/rid/wiki/search-sections.json",512*1024],
 ]);
 const fetchJson = async (path) => {
 const url = new URL(path, location.origin);
@@ -176,5 +177,5 @@ event.preventDefault();
 closeDialog(activeDialog);
 }
 });
-window.PliesttUI = Object.freeze({safely,emit,on,openDialog,closeDialog,bindDialog,registerAction,runAction,toast,fetchJson});
+window.PliesttUI = Object.freeze({page:document.querySelector(".site-header,.wiki-nav")?document.body:document.documentElement,safely,emit,on,openDialog,closeDialog,bindDialog,registerAction,runAction,toast,fetchJson});
 })();

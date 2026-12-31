@@ -673,7 +673,7 @@
 }
 
 
-/* v9: emoji-only interactive ticker */
+.band-frame { overflow-x: clip; }
 .ticker {
     overflow: hidden;
     white-space: nowrap;
@@ -795,18 +795,4 @@ body {
   .channel-cta { width: calc(100% - 8px); margin-inline: auto; }
 }
 
-/* 0.8.2.1 mobile layout hotfix */
-@media (max-width: 620px) {
-  .hero-title { font-size: clamp(58px, 22vw, 92px) !important; }
-  .media-cards { gap: 20px; }
-  .media-card {
-    width: min(330px, calc(100% - 18px));
-    margin-inline: auto;
-    aspect-ratio: 4 / 3;
-    box-shadow: 6px 7px 0 #ff0055;
-  }
-  .media-card:nth-child(2) { box-shadow: 6px 7px 0 #00e5ff; }
-  .media-card:nth-child(3) { box-shadow: 6px 7px 0 #ffeb3b; }
-  .media-card .media-loop { object-fit: contain !important; }
-  .channel-cta { width: calc(100% - 8px); margin-inline: auto; }
-}
+@media(max-width:850px){.star{display:none}}

@@ -924,21 +924,3 @@
   .hero-title { font-size: clamp(35px, 11.8vw, 46px) !important; }
   .tag { padding-inline: 9px; }
 }
-
-/* 0.8.2.1 mobile typography hotfix */
-@media (max-width: 560px) {
-  .hero-title {
-    font-size: clamp(40px, 12.8vw, 66px) !important;
-    letter-spacing: -1.5px !important;
-    white-space: nowrap;
-    overflow-wrap: normal !important;
-    word-break: normal;
-    text-wrap: nowrap;
-  }
-  .hero-sub { font-size: 14px; letter-spacing: 3px; }
-  .hero { margin-bottom: 48px; }
-}
-@media (max-width: 360px) {
-  .hero-title { font-size: clamp(35px, 11.8vw, 46px) !important; }
-  .tag { padding-inline: 9px; }
-}

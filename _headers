@@ -49,6 +49,10 @@
   Cross-Origin-Resource-Policy: same-origin
   X-Content-Type-Options: nosniff
 
+/rid/wiki/search-sections.json
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
 /rid/wiki/generated-articles.json
   Cross-Origin-Resource-Policy: same-origin
   X-Content-Type-Options: nosniff
@@ -121,3 +125,10 @@
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
 
+# Offline reader. Only chapter/article meta policies permit registration.
+/rid/engels/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; child-src 'none'; worker-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types reading; upgrade-insecure-requests
+/rid/wiki/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; child-src 'none'; worker-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'none'; connect-src 'self'; media-src 'none'; manifest-src 'none'; require-trusted-types-for 'script'; trusted-types reading; upgrade-insecure-requests

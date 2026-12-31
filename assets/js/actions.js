@@ -8,6 +8,8 @@ const version = /^[a-z0-9.-]{1,32}$/i.test(rawVersion) ? rawVersion : "";
 const ALLOWED_MODULES = new Set([
 "/assets/js/settings.js",
 "/assets/js/changelog.js",
+"/assets/js/rid-globe.js",
+"/assets/js/atmosphere.js","/assets/js/rid-clouds.js","/assets/js/winter.js","/assets/js/offline.js",
 ]);
 const modules = new Map();
 const assetUrl = (path) => {
@@ -47,7 +49,7 @@ try {
 const api = await settings();
 api?.toggle?.(document.activeElement);
 } catch (error) {
-console.warn("[Pliestt] Настройки не открыты.", error);
+ui.toast("Настройки недоступны.",{tone:"error"});
 }
 });
 document.querySelectorAll("[data-site-action='settings.open']").forEach((trigger) => {
@@ -58,5 +60,5 @@ document.querySelectorAll("[data-changelog-open]").forEach((trigger) => {
 trigger.setAttribute("aria-haspopup", "dialog");
 trigger.setAttribute("aria-controls", "site-changelog");
 });
-window.PliesttActions = Object.freeze({ settings, changelog });
+window.PliesttActions = Object.freeze({ settings, changelog, load, globe: () => load("/assets/js/rid-globe.js") });
 })();

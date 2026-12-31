@@ -4,7 +4,7 @@ const ensureRemainingUiStyle = () => {
 if (document.querySelector("link[data-remaining-ui-style]")) return;
 const link = document.createElement("link");
 link.rel = "stylesheet";
-link.href = "/assets/css/remaining-ui-070.css?v=0.8.4.2&rev=20261202";
+link.href = "/assets/css/remaining-ui-070.css?v=1.0.0&rev=20261202";
 link.dataset.remainingUiStyle = "";
 document.head.append(link);
 };
@@ -101,7 +101,7 @@ const version = element("code", "changelog-version", entry.version);
 const badge = element(
 "span",
 `changelog-kind changelog-kind-${entry.kind || "dev"}`,
-kindLabel[entry.kind] || "Версия",
+kindLabel[entry.kind || "dev"] || "Версия",
 );
 top.append(version, badge);
 const entryTitle = element("strong", "changelog-entry-title", entry.title);

@@ -1,0 +1,50 @@
+.updates{max-width:960px;padding-block:var(--identity-page-start,64px) 36px}
+.updates-head,.update-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.updates-head{justify-content:space-between;margin-bottom:34px}
+.updates .id7-title{font-size:clamp(2.25rem,5vw,4rem)!important;line-height:1.08;margin:0}
+.updates-head .rss{gap:9px;color:var(--identity-muted)}
+.rss svg{color:#ffaf71}
+#rss-dialog{width:min(460px,calc(100% - 28px))}
+#rss-dialog .site-dialog-panel{background:var(--identity-surface);border-radius:16px}
+#rss-dialog header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#rss-title{font-size:1.4rem;line-height:1.2;margin:0}
+#rss-description{margin:12px 0 16px;color:var(--identity-muted);font-size:.94rem}
+#rss-address{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);color:var(--text);background:var(--identity-bg);font-size:.9rem}
+#rss-dialog .id7-actions{margin-top:16px;gap:8px}
+#rss-dialog .id7-button{cursor:pointer}
+#rss-status:not(:empty){margin-top:12px;color:var(--identity-accent);font-size:.9rem}
+.update-filters{gap:6px;margin-block:20px 24px}
+.update-filters button{border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--identity-muted);font-size:.9rem;font-weight:600;padding:8px 15px;cursor:pointer}
+@media(hover:hover){.update-filters button:hover{background:var(--identity-surface-hover);color:var(--identity-text)}}
+.update-filters button[aria-pressed=true]{color:#0b141c;background:var(--identity-accent);border-color:transparent}
+.update-list{margin:0;padding:0;list-style:none}
+.update-list li,.agenda article{scroll-margin-top:22px;display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:4px 24px;padding:24px 0;border-top:1px solid var(--line)}
+.update-list li{--tone:#b5bcc9;overflow-wrap:anywhere}
+.update-list [data-category=music]{--tone:#b9afff}
+.update-list [data-category=wiki]{--tone:#87daba}
+.update-list [data-category=site]{--tone:var(--identity-accent)}
+.update-list [data-category=media]{--tone:#ffb799}
+.update-list time,.agenda time{color:var(--identity-muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.update-list small{display:block;margin-top:4px;color:var(--tone);font-size:.8rem;font-weight:600}
+.update-list h2,.agenda h3{font-size:1.15rem;line-height:1.35;margin:0;letter-spacing:-.02em}
+.update-list h2 span{color:var(--identity-quiet)}
+@media(hover:hover){.update-list a:hover,.update-list a:hover span,.agenda a:hover{color:var(--identity-accent)}}
+.update-list p,.agenda p{margin:7px 0 0;color:var(--identity-muted);font-size:.95rem;line-height:1.6}
+.update-list li:target{border-color:var(--tone)}
+#more-updates{margin:12px auto;display:flex;cursor:pointer}
+.updates [hidden],.agenda[hidden],.agenda [hidden]{display:none!important}
+.agenda{padding:20px 24px;margin-bottom:28px;border-radius:16px;background:var(--identity-surface)}
+.agenda h2{font-size:1.35rem;margin:0 0 12px}
+.agenda article{padding:14px 0}
+.agenda time{grid-row:span 2}
+.agenda p{margin:0}
+@media(max-width:700px){
+ .updates-head{margin-bottom:22px}
+ .updates-head .rss{padding:8px 10px!important;min-height:36px!important}
+ .update-filters button{padding:7px 11px}
+ .update-list li,.agenda article{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
+ .update-list li>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+ .update-list small{margin:0}
+ .update-list time{font-size:.8rem}
+ .agenda{padding:16px}
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="62" viewBox="0 0 412 62" fill="none" stroke="#90b5d3" stroke-linecap="round">
+ <defs>
+  <path id="a" d="M0 0V-12m-4 3 4 4 4-4M-2-11l2 2 2-2"/>
+  <path id="b" d="M0 0V-10m-3 3L0-4l3-3M-2-10h4"/>
+  <g id="c"><use href="#a" transform="rotate(0)"/><use href="#a" transform="rotate(60)"/><use href="#a" transform="rotate(120)"/><use href="#a" transform="rotate(180)"/><use href="#a" transform="rotate(240)"/><use href="#a" transform="rotate(300)"/></g>
+  <g id="d"><use href="#b" transform="rotate(0)"/><use href="#b" transform="rotate(45)"/><use href="#b" transform="rotate(90)"/><use href="#b" transform="rotate(135)"/><use href="#b" transform="rotate(180)"/><use href="#b" transform="rotate(225)"/><use href="#b" transform="rotate(270)"/><use href="#b" transform="rotate(315)"/></g>
+ </defs>
+ <use href="#c" transform="translate(28 18) rotate(12) scale(0.64)"/>
+ <use href="#d" transform="translate(75 46) rotate(4) scale(0.8)"/>
+ <use href="#c" transform="translate(119 25) rotate(25) scale(1.3)"/>
+ <use href="#d" transform="translate(169 50) rotate(19) scale(0.6)"/>
+ <use href="#c" transform="translate(210 14) rotate(4) scale(0.91)"/>
+ <use href="#d" transform="translate(252 35) rotate(17) scale(0.53)"/>
+ <use href="#c" transform="translate(310 46) rotate(15) scale(1.16)"/>
+ <use href="#d" transform="translate(351 15) rotate(20) scale(0.8)"/>
+ <use href="#c" transform="translate(395 39) rotate(10) scale(0.48)"/>
+</svg>

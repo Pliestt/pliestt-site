@@ -1,0 +1,10 @@
+@media screen{
+[data-winter] body{isolation:isolate}
+.winter-snow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;color:var(--identity-text,#cfdfef);opacity:calc(.47 * var(--fx))}
+.winter-snow i{position:absolute;top:-5px;aspect-ratio:1;border-radius:100%;background:currentColor;animation:snowfall linear infinite}
+.winter-snow i:nth-child(odd){animation-name:drift}
+@keyframes snowfall{0%{transform:translate(0,0)}50%{transform:translate(18px,51vh)}100%{transform:translate(-9px,102vh)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(-24px,51vh)}100%{transform:translate(7px,102vh)}}
+[data-paused] .winter-snow i{animation-play-state:paused}
+[data-still] .winter-snow{display:none}
+}

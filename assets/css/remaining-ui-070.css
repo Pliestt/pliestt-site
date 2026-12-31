@@ -1,0 +1,338 @@
+.settings-dialog{width:min(720px,calc(100% - 28px));max-width:none;padding:0;border:0;border-radius:22px;color:var(--text);background:transparent;box-shadow:none;overflow:visible}.settings-dialog::backdrop{background:rgba(2,5,10,.76);backdrop-filter:blur(8px)}.settings-panel{max-height:min(820px,calc(100vh - 32px));overflow:auto;padding:28px;border:1px solid var(--line-strong);border-radius:22px;background:linear-gradient(145deg,rgba(16,23,35,.99),rgba(8,13,21,.99));box-shadow:0 34px 120px rgba(0,0,0,.55);scrollbar-width:thin}.settings-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.settings-kicker{display:block;margin-bottom:7px;color:var(--cyan);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.settings-header h2{margin:0;font-size:clamp(1.65rem,4vw,2.25rem)}.settings-close{flex:0 0 auto;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:12px;color:var(--text-soft);background:rgba(255,255,255,.035);font-size:1.6rem;line-height:1;cursor:pointer}@media(hover:hover){.settings-close:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.07);outline:none}}.settings-close:focus-visible{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.07);outline:none}.settings-intro{margin:16px 0 24px;font-size:.88rem;line-height:1.6}.settings-content{display:grid;gap:28px}.settings-section{display:grid;gap:12px}.settings-section-header{display:grid;gap:3px}.settings-section-header h3{margin:0;font-size:1.02rem;letter-spacing:-.02em}.settings-section-header p{margin:0;color:var(--text-dim);font-size:.76rem;line-height:1.45}.settings-fields{display:grid;border-top:1px solid var(--line)}.settings-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,220px);gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.settings-field-copy{display:grid;gap:4px}.settings-field-copy strong{font-size:.91rem}.settings-field-copy small{color:var(--text-dim);font-size:.74rem;line-height:1.45}.settings-data-section{padding-top:2px}.settings-data-summary{margin:0;padding:12px 14px;border:1px solid rgba(103,232,249,.15);border-radius:12px;color:var(--text-soft);background:rgba(103,232,249,.045);font-size:.76rem}.settings-data-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.settings-data-actions .button{width:100%;min-height:42px;padding:9px 11px;font-size:.72rem;cursor:pointer}.settings-data-actions .button:disabled{opacity:.42;cursor:not-allowed}.settings-danger{border-color:rgba(251,113,133,.22)!important;color:#fda4af!important}@media(hover:hover){.settings-danger:hover{border-color:rgba(251,113,133,.48)!important;background:rgba(251,113,133,.08)!important}}.settings-danger:focus-visible{border-color:rgba(251,113,133,.48)!important;background:rgba(251,113,133,.08)!important}.settings-transfer p{margin:0;color:var(--text-dim);font-size:.73rem;line-height:1.45}.settings-transfer textarea{width:100%;min-height:132px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--text);background:#080e17;font:500 .72rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.settings-transfer textarea:focus-visible{border-color:rgba(103,232,249,.38);outline:none}.settings-transfer-actions{display:flex;justify-content:flex-end;gap:8px}.settings-transfer-actions .button{min-height:40px;padding:8px 12px;font-size:.73rem;cursor:pointer}.settings-status{min-height:20px;margin:18px 0 0;color:var(--text-dim);font-size:.74rem}.settings-actions{position:sticky;bottom:-28px;display:flex;justify-content:flex-end;gap:10px;margin:18px -28px -28px;padding:16px 28px 28px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(10,15,24,.92),rgba(8,13,21,.995) 35%)}.settings-actions .button{min-width:130px;min-height:44px;cursor:pointer}
+/* v0.7.0 — Remaining UI / Settings + Changelog */
+/* Layout corrections for 0.8.4 follow the historical styles below. */
+/* Dialogs now use the same quiet grouped-row language as the main site. */
+.settings-dialog,
+.changelog-dialog{
+  width:min(760px,calc(100% - 28px))!important;
+}
+.settings-dialog::backdrop,
+.changelog-dialog::backdrop{
+  background:rgba(3,5,8,.76)!important;
+  backdrop-filter:blur(7px)!important;
+}
+.settings-panel,
+.changelog-panel{
+  max-height:min(850px,calc(100dvh - 28px))!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+  border-radius:20px!important;
+  background:#0d1117!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.42)!important;
+}
+.settings-header,
+.changelog-header{
+  padding:26px 28px 0!important;
+  border:0!important;
+  align-items:center!important;
+}
+.settings-header h2,
+.site-dialog-header h2{
+  margin:0!important;
+  font-size:clamp(1.8rem,4vw,2.35rem)!important;
+  letter-spacing:-.045em!important;
+}
+.settings-kicker,
+.site-dialog-kicker{display:none!important}
+.settings-close,
+.site-dialog-close{
+  width:38px!important;
+  height:38px!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:#141a22!important;
+  color:#8c97a4!important;
+}
+@media(hover:hover){.settings-close:hover,.site-dialog-close:hover{
+  background:#1a212a!important;
+  color:#f0f2f5!important;
+}}.settings-close:focus-visible,.site-dialog-close:focus-visible{
+  background:#1a212a!important;
+  color:#f0f2f5!important;
+}
+.settings-intro,
+.site-dialog-intro{
+  margin:8px 28px 22px!important;
+  max-width:620px!important;
+  color:#8e98a4!important;
+  font-size:.82rem!important;
+  line-height:1.55!important;
+}
+.settings-overview{display:none!important}
+.settings-content{
+  display:grid!important;
+  gap:30px!important;
+  padding:0 28px!important;
+}
+.settings-content .settings-section{
+ display:block;min-width:0;padding:0;border:1px solid #222c37;
+ background:#11161d;border-radius:13px;
+}
+.settings-content .settings-section-header{
+ display:flex;align-items:center;justify-content:space-between;
+ width:100%;text-align:left;padding:13px 16px;min-height:50px;
+ border:0;background:transparent;color:var(--text);border-radius:12px;
+ font:inherit;font-weight:650;font-size:.95rem;letter-spacing:-.012em;cursor:pointer
+}
+.settings-section-header::after{
+ content:"";width:8px;height:8px;flex:none;border:solid #8798ab;border-width:0 2px 2px 0;
+ transform:translateY(-2px) rotate(45deg);margin:0 4px 0 12px
+}
+.settings-section-header[aria-expanded=true]{background:#182431;color:var(--cyan)}
+.settings-section-header[aria-expanded=true]::after{border-color:currentColor;transform:translateY(2px) rotate(225deg)}
+@media(hover:hover){.settings-section-header:hover{background:#1b2835;color:#d4edff}}
+.settings-section-header:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.settings-drawer{display:grid;grid-template-rows:1fr}
+.settings-drawer[inert]{grid-template-rows:0fr;opacity:0}
+.settings-drawer>div{min-height:0;overflow:hidden;border:0;border-radius:0 0 12px 12px}
+.settings-fields{display:block}
+.settings-local{display:grid;gap:10px}
+.settings-drawer>.settings-local>*{margin-inline:15px!important;min-width:0}
+.settings-drawer>.settings-local>:first-child{margin-top:14px!important}
+.settings-drawer>.settings-local>:last-child{margin-bottom:15px!important}
+.settings-transfer{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.settings-transfer h3{margin:0;font-size:.92rem;line-height:1.35}
+.settings-transfer p{color:var(--text-soft);font-size:.79rem}
+.settings-transfer textarea{min-width:0}
+html:not([data-holidays]) .settings-field:has([name=garland]){display:none}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=reduced]) .settings-drawer{transition:grid-template-rows .24s ease,opacity .18s}
+ html:not([data-motion=reduced]) .settings-section-header::after{transition:transform .22s}
+ html:not([data-motion=reduced]) .settings-section-header{transition:background .16s,color .16s}
+}
+
+.settings-field{
+  grid-template-columns:minmax(0,1fr) minmax(170px,210px)!important;
+  gap:22px!important;
+  min-height:62px!important;
+  padding:10px 15px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.045)!important;
+  background:transparent!important;
+}
+.settings-field:last-child{border-bottom:0!important}
+@media(hover:hover){.settings-field:hover{background:#141a22!important}}
+.settings-field:focus-within{background:#141a22!important}
+.settings-field-copy{gap:3px!important}
+.settings-field-copy strong{font-size:.9rem!important}
+.settings-field-copy small{
+  color:#7d8793!important;
+  font-size:.72rem!important;
+  line-height:1.42!important;
+}
+.settings-data-summary{
+  margin:0;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#77828f!important;
+  font-size:.73rem!important;
+}
+.settings-data-actions-compact{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;
+}
+.settings-data-actions .button,
+.settings-transfer-actions .button{
+  min-height:40px!important;
+  border-radius:9px!important;
+}
+
+
+
+
+.settings-transfer textarea{
+  border:1px solid rgba(255,255,255,.07)!important;
+  border-radius:9px!important;
+  background:#0b0f14!important;
+}
+.settings-status{
+  min-height:18px!important;
+  margin:18px 28px 0!important;
+  padding:0!important;
+  color:#737e8a!important;
+  font-size:.72rem!important;
+}
+.settings-status::before{display:none!important}
+.settings-actions{
+  position:sticky!important;
+  bottom:0!important;
+  margin:14px 0 0!important;
+  padding:14px 28px 22px!important;
+  border-top:0!important;
+  background:linear-gradient(180deg,rgba(13,17,23,.88),#0d1117 32%)!important;
+}
+.settings-actions .button{
+  min-width:118px!important;
+  min-height:41px!important;
+  border-radius:9px!important;
+}
+
+/* Changelog: history is a grouped list, not a stack of cards. */
+.changelog-content{
+  display:grid!important;
+  gap:30px!important;
+  padding:22px 28px 28px!important;
+}
+.changelog-overview{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:space-between!important;
+  gap:8px 18px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.changelog-current{font-size:.8rem!important;color:#cfd5dc!important}
+.changelog-updated{font-size:.7rem!important;color:#707b87!important}
+.changelog-group{display:grid!important;gap:11px!important}
+.changelog-group-heading{
+  display:flex!important;
+  align-items:baseline!important;
+  gap:10px!important;
+}
+.changelog-series{
+  color:#71808e!important;
+  font-size:.64rem!important;
+  letter-spacing:.08em!important;
+}
+.changelog-group-heading h3{
+  margin:0!important;
+  font-size:1.02rem!important;
+  letter-spacing:-.025em!important;
+}
+.changelog-list{
+  display:block!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:13px!important;
+  background:#11161d!important;
+}
+.changelog-entry{
+  display:grid!important;
+  gap:5px!important;
+  padding:14px 15px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,255,255,.045)!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.changelog-entry:last-child{border-bottom:0!important}
+.changelog-entry.is-current{
+  border-color:rgba(255,255,255,.045)!important;
+  background:#151c24!important;
+}
+.changelog-entry-top{gap:8px!important}
+.changelog-version{
+  font-size:.74rem!important;
+  color:#cfd5dc!important;
+}
+.changelog-kind{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  color:#6f7a86!important;
+  background:transparent!important;
+  font-size:.58rem!important;
+  letter-spacing:.07em!important;
+}
+.changelog-kind-current,.changelog-kind-dev{color:#8fb8c9!important}
+.changelog-kind-stable{color:#80b8a3!important}
+.changelog-kind-rc{color:#baaa78!important}
+.changelog-entry-title{font-size:.9rem!important}
+.changelog-entry-summary{
+  max-width:650px!important;
+  margin:0!important;
+  color:#858f9b!important;
+  font-size:.76rem!important;
+  line-height:1.55!important;
+}
+.changelog-entry-date{color:#68737f!important;font-size:.64rem!important}
+
+@media(max-width:650px){
+  .settings-panel,.changelog-panel{border-radius:17px!important}
+  .settings-header,.changelog-header{padding:21px 20px 0!important}
+  .settings-intro,.site-dialog-intro{margin:7px 20px 19px!important}
+  .settings-content{padding:0 20px!important;gap:25px!important}
+  .settings-field{grid-template-columns:1fr!important;gap:8px!important;padding:13px 14px!important}
+  .settings-data-actions-compact{grid-template-columns:1fr!important}
+  .settings-status{margin:15px 20px 0!important}
+  .settings-actions{grid-template-columns:1fr 1fr!important;padding:13px 20px 20px!important}
+  .changelog-content{padding:19px 20px 22px!important;gap:25px!important}
+  .changelog-group-heading{display:block!important}
+  .changelog-group-heading h3{margin-top:3px!important}
+}
+
+/* v0.7.0 — scroll surfaces belong to the dialog, not outside it. */
+.settings-panel,.changelog-panel,.site-dialog-panel{
+  scrollbar-gutter:stable;
+  scrollbar-width:thin!important;
+  scrollbar-color:rgba(134,145,158,.34) transparent!important;
+}
+.settings-panel::-webkit-scrollbar,.changelog-panel::-webkit-scrollbar,.site-dialog-panel::-webkit-scrollbar{width:9px}
+.settings-panel::-webkit-scrollbar-track,.changelog-panel::-webkit-scrollbar-track,.site-dialog-panel::-webkit-scrollbar-track{background:transparent}
+.settings-panel::-webkit-scrollbar-thumb,.changelog-panel::-webkit-scrollbar-thumb,.site-dialog-panel::-webkit-scrollbar-thumb{
+  border:3px solid transparent;border-radius:999px;background:rgba(134,145,158,.42);background-clip:content-box;
+}
+@media(hover:hover){.settings-panel::-webkit-scrollbar-thumb:hover,.changelog-panel::-webkit-scrollbar-thumb:hover,.site-dialog-panel::-webkit-scrollbar-thumb:hover{background-color:rgba(164,175,188,.56)}}
+
+
+/* v0.7.0 — dialogs final polish */
+.settings-panel,.changelog-panel,.site-dialog-panel{scrollbar-gutter:stable!important;overscroll-behavior:contain!important}
+.settings-header,.changelog-header{background:linear-gradient(180deg,#0d1117 74%,rgba(13,17,23,0))!important}
+.settings-field,.changelog-entry{transition:background .14s ease!important}
+@media(hover:hover){.settings-field:hover{background:#151b23!important}}.settings-field:focus-within{background:#151b23!important}
+.changelog-entry:not(.is-current):hover{background:#141a22!important}
+.settings-field select{cursor:pointer}
+.settings-actions{box-shadow:0 -16px 28px rgba(13,17,23,.72)!important}
+@media(max-width:650px){
+ .settings-panel,.changelog-panel,.site-dialog-panel{width:calc(100% - 16px)!important;max-height:calc(100dvh - 16px)!important;border-radius:14px!important}
+ .settings-header,.changelog-header{position:sticky!important;top:0!important;z-index:3!important;padding-top:18px!important}
+ .settings-content{gap:22px!important}
+ .settings-actions{grid-template-columns:1fr 1fr!important;gap:8px!important;padding-bottom:max(16px,env(safe-area-inset-bottom))!important}
+ .changelog-content{padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+}
+
+/* The outer surface clips corners; only the inner body scrolls. */
+.settings-dialog,.changelog-dialog{max-height:calc(100dvh - 24px)!important;padding:0!important;overflow:hidden!important;border-radius:18px!important}
+.settings-panel,.changelog-panel{display:flex!important;flex-direction:column!important;width:100%!important;max-height:calc(100dvh - 26px)!important;overflow:hidden!important;scrollbar-gutter:auto!important}
+.settings-header,.changelog-header{position:relative!important;top:auto!important;flex:none!important;display:flex!important;justify-content:space-between!important;padding:16px 20px!important;background:#0d1117!important}
+.settings-header{min-height:60px!important;padding:12px 20px!important;justify-content:space-between!important}
+.settings-header>div{position:static!important;min-width:0}
+.settings-header h2{font-size:1.45rem!important}
+.settings-close,.site-dialog-close{position:static!important;flex:none!important;margin:0!important;transform:none!important}
+.changelog-header h2{font-size:1.55rem!important}
+.changelog-header .site-dialog-intro{display:none!important}
+.settings-scroll,.changelog-content{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important;scrollbar-width:thin!important;scrollbar-color:#586371 transparent!important}
+.settings-panel{height:min(740px,calc(100dvh - 26px))}
+.settings-scroll{overflow-anchor:none;flex:1;padding:0 0 4px!important}
+.settings-content{padding:0 16px!important;gap:8px!important;grid-template-columns:minmax(0,1fr)}
+.settings-status{flex:none!important;margin:8px 20px 0!important;font-size:.8rem!important}
+.settings-actions{position:static!important;flex:none!important;margin:0!important;padding:12px 20px max(14px,env(safe-area-inset-bottom))!important;background:#0d1117!important;box-shadow:none!important}
+.changelog-content{display:block!important;padding:4px 20px 20px!important}
+.changelog-overview{margin-bottom:16px!important}
+.changelog-group{display:block!important;border-top:1px solid rgba(255,255,255,.07);padding:0!important}
+.changelog-group-heading{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;cursor:pointer;padding:14px 0!important;list-style:none}
+.changelog-group-heading::before{content:'›';font-size:1.2rem;transition:transform .16s ease}
+.changelog-group[open]>.changelog-group-heading::before{transform:rotate(90deg)}
+.changelog-group-heading::-webkit-details-marker{display:none}
+.changelog-group-heading h3{font-size:.95rem!important;margin:0!important}
+.changelog-series{font-size:.85rem!important;letter-spacing:0!important}
+.changelog-list{margin-bottom:12px!important}
+.changelog-entry{padding:12px!important}
+.changelog-entry-summary{font-size:.85rem!important}
+.changelog-kind,.changelog-entry-date{font-size:.75rem!important}
+@media(prefers-reduced-motion:reduce){.changelog-group-heading::before{transition:none}}
+html[data-motion="reduced"] .changelog-group-heading::before{transition:none}
+
+
+@media(max-width:650px){
+ .settings-content{padding:0 10px!important}
+ .settings-actions .button{min-width:0;white-space:normal;line-height:1.25}
+ .settings-field select{width:100%;min-width:0}
+ .settings-field{padding:10px 12px!important}
+ .settings-transfer-actions{flex-wrap:wrap}
+}

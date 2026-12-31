@@ -1,0 +1,74 @@
+[
+  {
+    "title": "E",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/57",
+    "date": "2026-10-18"
+  },
+  {
+    "title": "Fracture",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/52",
+    "date": "2026-09-07"
+  },
+  {
+    "title": "Diagnostic (D0)",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/49",
+    "date": "2026-08-14"
+  },
+  {
+    "title": "Rebuilt Classic",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/30",
+    "kind": "album",
+    "tracklist": [
+      "Alize Classic",
+      "Alize Classic Slowed",
+      "Kiro Slowed",
+      "Kiro Ultra Slowed",
+      "Nyam Classic",
+      "PianoRun Classic",
+      "Riza Classic",
+      "Liadoma Classic",
+      "Loneliness Classic",
+      "Calmness Classic",
+      "Depressed Classic",
+      "Sunrise Classic",
+      "Solo Classic",
+      "Solo Slowed",
+      "Possible Classic"
+    ],
+    "date": "2026-07-03"
+  },
+  {
+    "title": "laboratory",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/27",
+    "date": "2026-03-02"
+  },
+  {
+    "title": "next",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/25",
+    "date": "2026-02-03"
+  },
+  {
+    "title": "life",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/24",
+    "date": "2026-01-17"
+  },
+  {
+    "title": "first",
+    "artist": "pliestt",
+    "url": "https://t.me/PliesttMusic/23",
+    "date": "2026-01-02"
+  },
+  {
+    "title": "PianoRun 2",
+    "artist": "Pliestt",
+    "url": "https://t.me/PliesttMusic/21",
+    "date": "2025-11-08"
+  }
+]

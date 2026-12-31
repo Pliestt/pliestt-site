@@ -1,0 +1,12 @@
+.tap-ring,.reading-shade{position:fixed;pointer-events:none;z-index:2}
+.tap-ring{width:94px;height:94px;margin:-47px;border-radius:50%;opacity:0;
+ background:radial-gradient(transparent 30%,rgb(255 202 150 / calc(.24 * var(--fx))) 54%,transparent 69%)}
+.reading-shade{inset:0;opacity:0;transition:opacity 1s ease;
+ background:linear-gradient(90deg,#000,transparent) left no-repeat,linear-gradient(-90deg,#000,transparent) right no-repeat}
+.reading-shade.lit{opacity:calc(.45 * var(--fx));transition-duration:3s}
+[data-still] .reading-shade,[data-paused] .reading-shade{transition:none}
+html[data-event],html[data-event] body{--cyan:var(--event-color);--identity-accent:var(--event-color)}
+html[data-event] :is(.brand,.wiki-nav-label,.id7-button-primary){box-shadow:inset 0 -2px var(--event-color)!important}
+[data-mark]::after{content:attr(data-mark);color:var(--event-color);margin-left:5px}
+html[data-aura] body>.ambient-a{display:block!important;z-index:0;opacity:calc(.13 * var(--fx));background:radial-gradient(ellipse 80% 45% at 30% 0,var(--event-color),transparent)}
+@media print{body :is(.tap-ring,.reading-shade,.ambient){display:none!important}}
